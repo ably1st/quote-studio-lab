@@ -1,24 +1,17 @@
 /* ==========================================================================
    FONTS — the ONLY place fonts are defined.
-   To use the studio font "DAIN":
-     1. Put the font files in /src/styles/fonts/  (e.g. dain-light.woff2, dain-regular.woff2, dain-medium.woff2)
-     2. Change the three url(...) lines in each block below to the new file names.
-   Both families can point to the same DAIN files if DAIN covers Arabic and Latin.
+   Studio font "DAIN" = PF DIN Text Arabic (Parachute). It contains Arabic and
+   basic Latin letters in the same DIN design, so it is used for both languages.
 
-   Current placeholders: IBM Plex Sans Arabic (Arabic) + Barlow (Latin, DIN-like).
+   To change a font: put the new .woff2 files in /src/styles/fonts/ and change
+   the file names inside url(...) below. Weights: 300 light, 400 regular, 500 medium.
    ========================================================================== */
 
-/* Arabic text */
-@font-face { font-family: 'Lab Arabic'; font-weight: 300; font-display: swap; src: url('./fonts/arabic-300.woff2') format('woff2'); }
-@font-face { font-family: 'Lab Arabic'; font-weight: 400; font-display: swap; src: url('./fonts/arabic-400.woff2') format('woff2'); }
-@font-face { font-family: 'Lab Arabic'; font-weight: 500; font-display: swap; src: url('./fonts/arabic-500.woff2') format('woff2'); }
-
-/* Latin (English) text */
-@font-face { font-family: 'Lab Latin'; font-weight: 300; font-display: swap; src: url('./fonts/latin-300.woff2') format('woff2'); }
-@font-face { font-family: 'Lab Latin'; font-weight: 400; font-display: swap; src: url('./fonts/latin-400.woff2') format('woff2'); }
-@font-face { font-family: 'Lab Latin'; font-weight: 500; font-display: swap; src: url('./fonts/latin-500.woff2') format('woff2'); }
+@font-face { font-family: 'Lab DIN'; font-weight: 300; font-display: swap; src: url('./fonts/pfdin-arabic-300.woff2') format('woff2'); }
+@font-face { font-family: 'Lab DIN'; font-weight: 400; font-display: swap; src: url('./fonts/pfdin-arabic-400.woff2') format('woff2'); }
+@font-face { font-family: 'Lab DIN'; font-weight: 500; font-display: swap; src: url('./fonts/pfdin-arabic-500.woff2') format('woff2'); }
 
 :root {
-  --font-ar: 'Lab Arabic', 'Lab Latin', 'Geeza Pro', 'Segoe UI', Tahoma, sans-serif;
-  --font-en: 'Lab Latin', 'Lab Arabic', 'DIN Alternate', 'Helvetica Neue', Arial, sans-serif;
+  --font-ar: 'Lab DIN', 'Geeza Pro', 'Segoe UI', Tahoma, sans-serif;
+  --font-en: 'Lab DIN', 'DIN Alternate', 'Helvetica Neue', Arial, sans-serif;
 }

@@ -173,14 +173,13 @@ If a new file has a different shape (width ÷ height), update `headerRatio` / `f
 `src/site.config.ts`. A PNG works too: upload it and change the file name in `src/site.config.ts`.
 
 ### Font (DAIN)
-All fonts are defined in **one file**: `src/styles/fonts.css`.
-1. Upload the DAIN files (`.woff2` is best; ask the font supplier for web files) into `src/styles/fonts/`.
-2. In `src/styles/fonts.css`, change the file names inside `url('./fonts/…')` to the DAIN file names
-   (three weights: light 300, regular 400, medium 500).
-3. If DAIN contains both Arabic and English letters, point both blocks (Arabic and Latin) to the DAIN files.
+The site uses the studio font **PF DIN Text Arabic** (light, regular, medium) for both Arabic and English.
+All fonts are defined in **one file**: `src/styles/fonts.css`, and the font files are in `src/styles/fonts/`.
 
-Placeholders used until then: **IBM Plex Sans Arabic** (Arabic) and **Barlow** (English, DIN-like).
-Before using DAIN online, check that its license allows web use.
+To change the font:
+1. Upload the new `.woff2` files into `src/styles/fonts/` (ask the font supplier for web files, or convert a
+   `.ttf` at a font converter).
+2. In `src/styles/fonts.css`, change the file names inside `url('./fonts/…')` (three weights: 300, 400, 500).
 
 ---
 
