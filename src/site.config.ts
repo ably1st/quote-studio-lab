@@ -6,10 +6,15 @@ export const site = {
   name: { ar: 'ستوديو اقتباس لاب', en: 'Quote Studio Lab' },
   parent: { ar: 'ستوديو اقتباس للفنون', en: 'Quote Studio for Arts' },
 
-  /** Logo files live in /public/brand/. Replace the files, keep the names. */
+  /**
+   * Logo files live in /public/brand/. Replace the files, keep the names.
+   * ratio = width ÷ height of each file (only change it if the new file has a different shape).
+   */
   logo: {
-    header: 'brand/logo.svg',
-    footer: 'brand/logo.svg',
+    header: 'brand/logo-mark.svg', // symbol only — top corner
+    headerRatio: 712 / 1132,
+    footer: 'brand/logo.svg', // full logo with "Quote Studio Lab"
+    footerRatio: 752 / 1286,
     favicon: 'brand/favicon.svg',
   },
 

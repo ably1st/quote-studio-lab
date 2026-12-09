@@ -158,15 +158,19 @@ All of these are one line in the project's `index.md`:
 ## 6. الشعار والخط · Logo and font
 
 ### Logo
-The current logo is a **placeholder** (a box with "QSL"). To use the real one:
-1. Go to `public/brand/`.
-2. Upload your files with **exactly these names** (replace the old ones):
-   - `logo.svg` → the logo in the header and footer (SVG is best; it stays sharp)
-   - `favicon.svg` → the small browser-tab icon (a simple square mark)
-   - `favicon-32.png` (32×32 px) and `apple-touch-icon.png` (180×180 px) → icons for older browsers and phones
+The logo files are in `public/brand/`. They were redrawn as sharp vector (SVG) files from the logo image
+(the "Quote Studio Lab" wordmark is DIN Alternate Bold, converted to shapes). To replace them with the
+official files, upload new files with **exactly these names**:
 
-If you only have a PNG logo, upload it as `logo.png` and change the two `logo.svg` words in
-`src/site.config.ts` to `logo.png`.
+| File | Used for |
+|---|---|
+| `logo-mark.svg` | the symbol only (frame + comma), top corner of every page |
+| `logo.svg` | the full logo with "Quote Studio Lab", in the footer |
+| `favicon.svg` | the browser-tab icon |
+| `favicon-32.png` (32×32) and `apple-touch-icon.png` (180×180) | icons for older browsers and phones |
+
+If a new file has a different shape (width ÷ height), update `headerRatio` / `footerRatio` in
+`src/site.config.ts`. A PNG works too: upload it and change the file name in `src/site.config.ts`.
 
 ### Font (DAIN)
 All fonts are defined in **one file**: `src/styles/fonts.css`.

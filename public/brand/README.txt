@@ -1,6 +1,8 @@
-PLACEHOLDER BRAND FILES
-Replace these with the real Quote Studio Lab files, keeping the same names:
-  logo.svg          header + footer logo
-  favicon.svg       browser tab icon
-  favicon-32.png    browser tab icon (older browsers), 32x32
-  apple-touch-icon.png  phone home-screen icon, 180x180
+BRAND FILES (keep these names when replacing)
+  logo.svg              full logo (symbol + "Quote Studio Lab" wordmark) — footer
+  logo-mark.svg         symbol only (frame + comma) — header, top corner
+  favicon.svg           browser tab icon (symbol on a light square)
+  favicon-32.png        32x32 tab icon for older browsers
+  apple-touch-icon.png  180x180 phone home-screen icon
+These were redrawn as vectors from the supplied logo image. Replace them with
+the official SVG/AI exports when available.
