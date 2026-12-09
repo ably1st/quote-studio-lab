@@ -1,0 +1,20 @@
+---
+import { site } from '../site.config';
+import { u, type Lang } from '../i18n';
+interface Props { lang: Lang; size?: 'header' | 'footer' }
+const { lang, size = 'header' } = Astro.props;
+const h = size === 'header' ? 44 : 30;
+---
+<img
+  src={u(size === 'header' ? site.logo.header : site.logo.footer)}
+  alt={site.name[lang]}
+  width={Math.round(h * 4)}
+  height={h}
+  class={`logo logo-${size}`}
+/>
+<style>
+  .logo { width: auto; display: block; }
+  .logo-header { height: 44px; }
+  .logo-footer { height: 30px; }
+  @media (max-width: 760px) { .logo-header { height: 36px; } }
+</style>

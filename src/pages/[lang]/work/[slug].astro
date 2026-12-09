@@ -1,0 +1,137 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Img from '../../../components/Img.astro';
+import { getProjects, pick, type Project } from '../../../lib/projects';
+import { languages, t, u, categoryLabel, type Lang } from '../../../i18n';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return languages.flatMap((lang) =>
+    projects.map((project, i) => ({
+      params: { lang, slug: project.slug },
+      props: { project, next: projects[(i + 1) % projects.length] },
+    })),
+  );
+}
+interface Props { project: Project; next: Project }
+const { project, next } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const d = project.data;
+const title = project.title(lang);
+const summary = pick(d, 'summary', lang);
+const { Content } = await render(project.entry);
+const hasBody = Boolean(project.entry.body?.trim());
+
+const meta = [
+  [s.client, d.client],
+  [s.year, String(d.year)],
+  [s.location, pick(d, 'location', lang)],
+  [s.category, project.categories.map((c) => categoryLabel(c, lang)).join(' / ')],
+  [s.scope, pick(d, 'scope', lang)],
+  [s.materials, pick(d, 'materials', lang)],
+  [s.dimensions, d.dimensions],
+  [s.photo, d.photo_credit],
+].filter(([, v]) => v) as [string, string][];
+
+// Build the image sequence: full-width singles, or side-by-side pairs.
+const byName = new Map(project.gallery.map((g) => [g.name, g]));
+const paired = new Set<string>();
+const pairOf = new Map<string, string>();
+for (const [a, b] of d.pairs) {
+  if (byName.has(a) && byName.has(b)) { pairOf.set(a, b); paired.add(a); paired.add(b); }
+}
+type Block = { kind: 'single'; items: Project['gallery'] } | { kind: 'pair'; items: Project['gallery'] };
+const blocks: Block[] = [];
+for (const g of project.gallery) {
+  if (pairOf.has(g.name)) blocks.push({ kind: 'pair', items: [g, byName.get(pairOf.get(g.name)!)!] });
+  else if (!paired.has(g.name)) blocks.push({ kind: 'single', items: [g] });
+}
+let n = 1;
+const alt = () => s.imageOf(title, ++n);
+const nextTitle = next.title(lang);
+const arrow = lang === 'ar' ? '←' : '→';
+---
+<Base lang={lang} current="work" title={title} description={summary} image={project.cover} ogType="article">
+  <article class="project wrap">
+    <header class="p-head">
+      <h1 class="title-xl">{title}</h1>
+    </header>
+    <hr class="rule" />
+    <div class="intro grid12">
+      <dl class="meta-block">
+        {meta.map(([k, v]) => (
+          <div class="m-row">
+            <dt class="label meta">{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+      {(summary || hasBody) && (
+        <div class="text">
+          {summary && <p class="summary">{summary}</p>}
+          {hasBody && <div class="body"><Content /></div>}
+        </div>
+      )}
+    </div>
+
+    <div class="images">
+      <figure class="full">
+        <Img src={project.cover} alt={title} sizes="(max-width: 760px) 100vw, calc(100vw - 64px)" eager />
+      </figure>
+      {blocks.map((b) =>
+        b.kind === 'single' ? (
+          <figure class="full"><Img src={b.items[0].image} alt={alt()} sizes="(max-width: 760px) 100vw, calc(100vw - 64px)" /></figure>
+        ) : (
+          <div class="pair">
+            {b.items.map((g) => <figure><Img src={g.image} alt={alt()} sizes="(max-width: 760px) 100vw, 50vw" /></figure>)}
+          </div>
+        ),
+      )}
+    </div>
+
+    <nav class="p-nav label" aria-label={s.nextProject}>
+      <hr class="rule" />
+      <div class="p-nav-row">
+        <a href={u(`${lang}/work/`)}>{s.backToWork}</a>
+        <a href={u(`${lang}/work/${next.slug}/`)} class="next" rel="next">
+          <span class="meta">{s.nextProject}</span>
+          <span class="next-title">{nextTitle} <span aria-hidden="true">{arrow}</span></span>
+        </a>
+      </div>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .project { padding-top: var(--s4); }
+  .p-head { padding-bottom: var(--s3); }
+  .intro { padding-top: var(--s3); row-gap: var(--s4); }
+  .meta-block { grid-column: 1 / span 5; display: grid; gap: 0; align-content: start; }
+  .m-row { display: grid; grid-template-columns: 9em 1fr; gap: var(--s2); padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .m-row dt { padding-top: 2px; }
+  .m-row dd { font-size: 15px; }
+  .text { grid-column: 7 / span 6; max-width: 62ch; }
+  .summary { font-size: 17px; line-height: 1.7; }
+  html[lang='ar'] .summary { font-size: 18px; line-height: 1.9; }
+  .body { margin-top: var(--s3); color: var(--grey); }
+  .body :global(p + p) { margin-top: 1em; }
+
+  .images { margin-top: var(--s5); display: grid; gap: var(--s5); }
+  .images figure :global(img) { width: 100%; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: start; }
+
+  .p-nav { margin-top: var(--s6); }
+  .p-nav-row { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s3); padding-top: var(--s3); }
+  .next { display: grid; gap: 4px; text-align: end; }
+  .next-title { font-size: 15px; }
+  html[lang='en'] .next-title { letter-spacing: 0.12em; }
+
+  @media (max-width: 760px) {
+    .meta-block, .text { grid-column: 1 / -1; }
+    .m-row { grid-template-columns: 7.5em 1fr; }
+    .images { gap: var(--s4); margin-top: var(--s4); }
+    .pair { grid-template-columns: 1fr; gap: var(--s4); }
+  }
+</style>

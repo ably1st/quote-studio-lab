@@ -1,0 +1,61 @@
+---
+import Logo from './Logo.astro';
+import { t, u, altPath, type Lang } from '../i18n';
+interface Props { lang: Lang; current?: 'work' | 'about' | 'contact' | 'home' }
+const { lang, current } = Astro.props;
+const s = t(lang);
+const nav = [
+  { key: 'work', href: u(`${lang}/work/`), label: s.work },
+  { key: 'about', href: u(`${lang}/about/`), label: s.about },
+  { key: 'contact', href: u(`${lang}/contact/`), label: s.contact },
+] as const;
+const path = Astro.url.pathname;
+---
+<header class="site-header wrap">
+  <a href={u(`${lang}/`)} class="brand" aria-label={s.home}><Logo lang={lang} /></a>
+  <nav class="nav label" aria-label="Main">
+    <ul>
+      {nav.map((n) => (
+        <li><a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+  <div class="lang label" role="group" aria-label="Language / اللغة">
+    {lang === 'ar'
+      ? <span aria-current="true" lang="ar">ع</span>
+      : <a href={altPath(path, 'ar')} hreflang="ar" lang="ar" aria-label="العربية">ع</a>}
+    <span class="bar" aria-hidden="true">|</span>
+    {lang === 'en'
+      ? <span aria-current="true" lang="en">EN</span>
+      : <a href={altPath(path, 'en')} hreflang="en" lang="en" aria-label="English">EN</a>}
+  </div>
+</header>
+<style>
+  .site-header {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    gap: var(--s4);
+    position: relative;
+    z-index: 10;
+    background: var(--paper);
+  }
+  .brand { flex: none; }
+  .nav { margin-inline-start: auto; }
+  .nav ul { display: flex; gap: var(--s4); }
+  .nav a[aria-current='page'] { border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+  .lang { display: flex; align-items: center; gap: 0.6em; letter-spacing: 0.1em !important; }
+  .lang [aria-current] { color: var(--ink); }
+  .lang a { color: var(--grey); }
+  .lang a:hover { color: var(--ink); }
+  .lang .bar { color: var(--line); }
+  .lang [lang='ar'] { font-family: var(--font-ar); font-size: 15px; letter-spacing: 0; }
+  .lang [lang='en'] { font-family: var(--font-en); font-size: 11.5px; letter-spacing: 0.16em; }
+  .nav a { white-space: nowrap; }
+  @media (max-width: 760px) {
+    .site-header { flex-wrap: wrap; height: var(--header-h); align-content: center; row-gap: 14px; gap: 14px var(--s2); }
+    .lang { margin-inline-start: auto; }
+    .nav { order: 3; flex-basis: 100%; margin-inline-start: 0; }
+    .nav ul { gap: var(--s3); }
+  }
+</style>

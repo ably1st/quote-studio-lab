@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../site.config';
+import { languages, t, type Lang } from '../../i18n';
+export function getStaticPaths() { return languages.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const c = site.contact;
+const rows = [
+  { k: s.email, v: c.email, href: `mailto:${c.email}` },
+  { k: s.phone, v: c.phoneDisplay, href: `https://wa.me/${c.whatsapp}`, ltr: true },
+  { k: s.instagram, v: `@${c.instagram}`, href: `https://instagram.com/${c.instagram}`, ltr: true },
+  { k: s.studio, v: c.address[lang], href: c.mapUrl, extra: s.openMap },
+];
+---
+<Base lang={lang} current="contact" title={s.contact}>
+  <div class="contact wrap grid12">
+    <h1 class="title-xl head">{s.contact}</h1>
+    <dl class="list">
+      {rows.map((r) => (
+        <div class="row">
+          <dt class="label meta">{r.k}</dt>
+          <dd>
+            <a href={r.href} dir={r.ltr ? 'ltr' : undefined} target={r.href.startsWith('http') ? '_blank' : undefined} rel={r.href.startsWith('http') ? 'noopener' : undefined}>{r.v}</a>
+            {r.extra && <a class="label extra" href={r.href} target="_blank" rel="noopener">{r.extra}</a>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</Base>
+<style>
+  .contact { padding-top: var(--s5); row-gap: var(--s5); }
+  .head { grid-column: 1 / -1; }
+  .list { grid-column: 1 / span 8; border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 12em 1fr; gap: var(--s3); padding: 18px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  dd { font-size: clamp(17px, 1.6vw, 22px); font-weight: 300; display: flex; flex-wrap: wrap; gap: var(--s3); align-items: baseline; }
+  .extra { color: var(--grey); font-size: 11.5px; font-weight: 400; }
+  @media (max-width: 760px) { .list { grid-column: 1 / -1; } .row { grid-template-columns: 1fr; gap: 4px; } .contact { padding-top: var(--s4); } }
+</style>

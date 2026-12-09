@@ -1,0 +1,48 @@
+---
+import Img from './Img.astro';
+import MetaLine from './MetaLine.astro';
+import { u, type Lang } from '../i18n';
+import type { Project } from '../lib/projects';
+interface Props {
+  project: Project;
+  lang: Lang;
+  ratio?: string;   // e.g. "3/2" or "4/5"
+  sizes: string;
+  eager?: boolean;
+  headingLevel?: 'h2' | 'h3';
+  defer?: boolean;   // load the image only after the page has loaded (home page)
+}
+const { project, lang, ratio = '4/3', sizes, eager = false, headingLevel = 'h3', defer = false } = Astro.props;
+const title = project.title(lang);
+const H = headingLevel;
+---
+<article class="card" data-categories={project.categories.join(' ')}>
+  <a href={u(`${lang}/work/${project.slug}/`)} class="card-link">
+    <div class="frame" style={`aspect-ratio:${ratio}`}>
+      {defer ? (
+        <>
+          <template data-defer><Img src={project.cover} alt={title} sizes={sizes} fit /></template>
+          <noscript><Img src={project.cover} alt={title} sizes={sizes} fit /></noscript>
+        </>
+      ) : (
+        <Img src={project.cover} alt={title} sizes={sizes} eager={eager} fit />
+      )}
+    </div>
+    <div class="caption">
+      <H class="title-m">{title}</H>
+      <MetaLine lang={lang} categories={project.categories} year={project.data.year} />
+    </div>
+  </a>
+</article>
+<style>
+  .card-link { display: block; }
+  .frame { overflow: hidden; background: var(--tone); }
+  .frame :global(picture), .frame :global(img) { width: 100%; height: 100%; }
+  .frame :global(img) { object-fit: cover; transition: opacity 0.5s ease, transform 1.2s ease; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .card-link:hover .frame :global(img) { transform: scale(1.015); }
+  }
+  .caption { padding-top: 14px; display: grid; gap: 2px; }
+  .card-link:hover { color: inherit; }
+  .card-link:hover .title-m { color: var(--grey); }
+</style>

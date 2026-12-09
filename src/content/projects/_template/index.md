@@ -1,0 +1,41 @@
+---
+# ─────────────────────────────────────────────────────────────────────────────
+# PROJECT TEMPLATE — copy this whole "_template" folder, rename the copy
+# (lowercase English, words joined with dashes, e.g. "al-noor-cafe"),
+# fill in the fields below, and add cover.jpg + 01.jpg, 02.jpg … next to it.
+# Folders whose names start with "_" are ignored by the website.
+# ─────────────────────────────────────────────────────────────────────────────
+
+title_ar: "اسم المشروع"             # required
+title_en: "Project name"             # optional — if empty, the Arabic title is shown
+
+client: "Client name"                # as it should appear — never translated
+year: 2025                           # required — 4 digits (or TODO)
+
+location_ar: "عنيزة"                  # optional
+location_en: "Unaizah"               # optional
+
+categories:                          # required — one or more of:
+  - decor                            #   decor        = تنفيذ ديكورات  / Decor & Interior Execution
+                                     #   art          = أعمال فنية     / Art Works
+                                     #   sculpture    = مجسمات         / Sculptures & Models
+                                     #   3d-printing  = طباعة ثلاثية الأبعاد / 3D Printing
+
+scope_ar: "تصميم + تصنيع + تركيب"     # optional
+scope_en: "Design + fabrication + installation"
+
+materials_ar: "خشب، معدن"            # optional
+materials_en: "Wood, metal"          # optional
+dimensions: "3.2 × 1.8 m"            # optional
+
+summary_ar: "وصف قصير من جملتين إلى أربع جمل."
+summary_en: "A short description of 2–4 sentences."
+
+featured: false                      # true = show on the home page (hero + Selected Work)
+order:                               # optional number — 1 shows first; empty = sorted by year
+photo_credit:                        # optional, e.g. "Photo: Name"
+draft: false                         # true = hidden from the live site
+
+pairs:                               # optional — photos shown side by side
+  # - ["02", "03"]
+---

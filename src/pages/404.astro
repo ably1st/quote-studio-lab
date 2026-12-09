@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, u } from '../i18n';
+---
+<Base lang="ar" title="404">
+  <div class="nf wrap">
+    <h1 class="title-xl">404</h1>
+    <p>{t('ar').notFound} <a href={u('ar/')}>{t('ar').home}</a></p>
+    <p lang="en" dir="ltr">{t('en').notFound} <a href={u('en/')}>{t('en').home}</a></p>
+  </div>
+</Base>
+<style>.nf { padding-top: var(--s5); display: grid; gap: var(--s2); }</style>

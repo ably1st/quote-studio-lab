@@ -1,0 +1,142 @@
+---
+import Base from '../../layouts/Base.astro';
+import Img from '../../components/Img.astro';
+import { getImage } from 'astro:assets';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../lib/projects';
+import { languages, t, u, categoryLabel, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const projects = await getProjects();
+const featured = projects.filter((p) => p.data.featured);
+const selected = featured.length ? featured : projects.slice(0, 6);
+const hero = selected.slice(0, 5);
+// The first hero image is preloaded with high priority so it appears fast on mobile.
+const heroWidths = [640, 960, 1280, 1600, 2200].filter((w) => !hero[0] || w <= hero[0].cover.width);
+const first = hero[0] ? await getImage({ src: hero[0].cover, widths: heroWidths, format: 'webp', quality: 64 }) : null;
+
+// Mixed-size rhythm, repeating: wide + tall, then three equal.
+const pattern = [
+  { span: 8, ratio: '3/2', sizes: '(max-width: 760px) 100vw, 66vw' },
+  { span: 4, ratio: '4/5', sizes: '(max-width: 760px) 100vw, 33vw' },
+  { span: 4, ratio: '4/5', sizes: '(max-width: 760px) 100vw, 33vw' },
+  { span: 4, ratio: '4/5', sizes: '(max-width: 760px) 100vw, 33vw' },
+  { span: 4, ratio: '4/5', sizes: '(max-width: 760px) 100vw, 33vw' },
+];
+---
+<Base lang={lang} current="home" image={hero[0]?.cover}>
+  {first && <link slot="head" rel="preload" as="image" type="image/webp" imagesrcset={first.srcSet.attribute} imagesizes="100vw" fetchpriority="high" />}
+  <section class="hero wrap" aria-label={s.selectedWork}>
+    <div class="slides" data-hero>
+      {hero.map((p, i) => (
+        <a href={u(`${lang}/work/${p.slug}/`)} class:list={['slide', { active: i === 0 }]} aria-hidden={i === 0 ? undefined : 'true'} tabindex={i === 0 ? undefined : -1}>
+          {i === 0 ? (
+            <img src={first!.src} srcset={first!.srcSet.attribute} sizes="100vw" alt={p.title(lang)} width={p.cover.width} height={p.cover.height} fetchpriority="high" loading="eager" decoding="async" class="ph" />
+          ) : (
+            /* Later slides are only loaded after the page has finished loading. */
+            <template data-later><Img src={p.cover} alt={p.title(lang)} sizes="100vw" fit quality={64} widths={[640, 960, 1280, 1600, 2200]} /></template>
+          )}
+        </a>
+      ))}
+    </div>
+    <div class="hero-caption label">
+      {hero.map((p, i) => (
+        <p class:list={['cap', { active: i === 0 }]} aria-hidden={i === 0 ? undefined : 'true'}>
+          <span>{p.title(lang)}</span><span class="sep meta" aria-hidden="true">—</span><span class="meta">{categoryLabel(p.categories[0], lang, true)}</span>
+        </p>
+      ))}
+      {hero.length > 1 && <p class="count meta" aria-hidden="true"><span data-count>01</span> / {String(hero.length).padStart(2, '0')}</p>}
+    </div>
+  </section>
+
+  <section class="selected wrap">
+    <div class="section-head">
+      <h1 class="visually-hidden">{lang === 'ar' ? 'ستوديو اقتباس لاب' : 'Quote Studio Lab'}</h1>
+      <h2 class="label">{s.selectedWork}</h2>
+      <hr class="rule" />
+    </div>
+    <div class="grid12 cards">
+      {selected.map((p, i) => {
+        const c = pattern[i % pattern.length];
+        return (
+          <div class="cell" style={`--span:${c.span}`}>
+            <ProjectCard project={p} lang={lang} ratio={c.ratio} sizes={c.sizes} defer />
+          </div>
+        );
+      })}
+    </div>
+    <p class="more label"><a href={u(`${lang}/work/`)}>{s.allWork} <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span></a></p>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; height: calc(100svh - var(--header-h)); min-height: 420px; display: flex; flex-direction: column; padding-bottom: var(--s3); }
+  .slides { position: relative; flex: 1; overflow: hidden; background: var(--tone); }
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+  .slide.active { opacity: 1; z-index: 1; }
+  .slide :global(picture), .slide :global(img) { width: 100%; height: 100%; }
+  .slide :global(img) { object-fit: cover; }
+  .hero-caption { position: relative; display: flex; justify-content: space-between; align-items: baseline; padding-top: 14px; min-height: 36px; }
+  .cap { position: absolute; inset-inline-start: 0; opacity: 0; transition: opacity 1.2s ease; }
+  .cap.active { opacity: 1; position: relative; }
+  .cap .sep { padding-inline: 0.8em; }
+  .count { margin-inline-start: auto; }
+  @media (prefers-reduced-motion: reduce) { .slide, .cap { transition: none; } }
+
+  .selected { margin-top: var(--s5); }
+  .section-head { display: grid; gap: 14px; margin-bottom: var(--s4); }
+  .cards { row-gap: var(--s5); align-items: start; }
+  .cell { grid-column: span var(--span); }
+  @media (max-width: 760px) {
+    .cell { grid-column: 1 / -1; }
+    .cards { row-gap: var(--s4); }
+  }
+  .more { margin-top: var(--s5); }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-hero]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (root && !reduce) {
+    const slides0 = [...root.querySelectorAll<HTMLElement>('.slide')];
+    // Load the remaining slides once the page is idle, then start the crossfade.
+    const start = () => {
+      root.querySelectorAll<HTMLTemplateElement>('template[data-later]').forEach((tpl) => {
+        tpl.replaceWith(tpl.content.cloneNode(true));
+      });
+      root.querySelectorAll<HTMLImageElement>('img').forEach((img) => img.classList.add('is-loaded'));
+      run();
+    };
+    if (slides0.length > 1) {
+      if (document.readyState === 'complete') setTimeout(start, 1500);
+      else window.addEventListener('load', () => setTimeout(start, 1500), { once: true });
+    }
+  }
+  function run() {
+    if (!root) return;
+    const slides = [...root.querySelectorAll<HTMLElement>('.slide')];
+    const caps = [...document.querySelectorAll<HTMLElement>('.hero-caption .cap')];
+    const count = document.querySelector<HTMLElement>('[data-count]');
+    let i = 0;
+    if (slides.length > 1) {
+      setInterval(() => {
+        if (document.hidden) return;
+        const next = (i + 1) % slides.length;
+        [slides, caps].forEach((set) => {
+          set[i]?.classList.remove('active');
+          set[i]?.setAttribute('aria-hidden', 'true');
+          set[next]?.classList.add('active');
+          set[next]?.removeAttribute('aria-hidden');
+        });
+        slides[i].tabIndex = -1;
+        slides[next].removeAttribute('tabindex');
+        if (count) count.textContent = String(next + 1).padStart(2, '0');
+        i = next;
+      }, 6500);
+    }
+  }
+</script>

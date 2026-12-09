@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../site.config';
+import { languages, t, type Lang } from '../../i18n';
+export function getStaticPaths() { return languages.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+
+// TODO: review / replace this text with the final wording.
+const copy = {
+  ar: {
+    title: 'عن المعمل',
+    lead: 'ستوديو اقتباس لاب هو ذراع التصنيع والإنتاج في ستوديو اقتباس للفنون بعنيزة، القصيم. ننفّذ الديكورات والتصاميم الداخلية، ونصنع الأعمال الفنية والمجسمات الكبيرة ونماذج العرض، ونقدّم خدمات الطباعة ثلاثية الأبعاد — في الغالب لعملاء تجاريين مثل المقاهي والعلامات التجارية.',
+    relation: 'المعمل كيان مستقل تحت مظلة ستوديو اقتباس للفنون، المساحة الفنية متعددة التخصصات وقاعة العرض التي أسسها الفنان عبدالله الغاشم.',
+    caps: ['التصنيع', 'أعمال الخشب', 'أعمال المعادن', 'الطباعة ثلاثية الأبعاد (Bambu Lab)', 'التركيب في الموقع'],
+  },
+  en: {
+    title: 'About the Lab',
+    lead: 'Quote Studio Lab is the fabrication and production branch of Quote Studio for Arts in Unaizah, Al Qassim. We execute decor and interiors, build art pieces, large sculptures and display models, and offer 3D printing — mostly for commercial clients such as cafés and brands.',
+    relation: 'The Lab is a separate entity under Quote Studio for Arts, the multidisciplinary art space and exhibition venue founded by artist Abdullah Alghashim.',
+    caps: ['Fabrication', 'Woodwork', 'Metalwork', '3D printing (Bambu Lab)', 'On-site installation'],
+  },
+}[lang];
+---
+<Base lang={lang} current="about" title={copy.title} description={copy.lead}>
+  <div class="about wrap grid12">
+    <h1 class="title-xl head">{copy.title}</h1>
+    <div class="text">
+      <p class="lead">{copy.lead}</p>
+      <p class="rel">{copy.relation}</p>
+      <p class="label link"><a href={site.mainStudioUrl}>{s.visitStudio} <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span></a></p>
+    </div>
+    <div class="caps">
+      <h2 class="label meta">{s.capabilities}</h2>
+      <ul>{copy.caps.map((c) => <li>{c}</li>)}</ul>
+    </div>
+  </div>
+</Base>
+<style>
+  .about { padding-top: var(--s5); row-gap: var(--s5); }
+  .head { grid-column: 1 / -1; }
+  .text { grid-column: 1 / span 7; display: grid; gap: var(--s3); max-width: 64ch; }
+  .lead { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.6; font-weight: 300; }
+  html[lang='ar'] .lead { line-height: 1.9; }
+  .rel { color: var(--grey); }
+  .link { margin-top: var(--s2); }
+  .link a { border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+  .caps { grid-column: 9 / span 4; }
+  .caps h2 { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .caps li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  @media (max-width: 760px) { .text, .caps { grid-column: 1 / -1; } .about { padding-top: var(--s4); row-gap: var(--s4); } }
+</style>

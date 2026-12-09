@@ -1,0 +1,11 @@
+---
+/** "CATEGORY | YEAR" line under a project. */
+import { categoryLabel, type Lang, type Category } from '../i18n';
+interface Props { lang: Lang; categories: Category[]; year: number | 'TODO' }
+const { lang, categories, year } = Astro.props;
+const cats = categories.map((c) => categoryLabel(c, lang, true));
+---
+<p class="label meta">
+  {cats.map((c, i) => (<>{i > 0 && <span class="sep" aria-hidden="true">/</span>}{c}</>))}
+  <span class="sep" aria-hidden="true">|</span>{year}
+</p>

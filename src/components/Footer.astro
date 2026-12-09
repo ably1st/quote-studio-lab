@@ -1,0 +1,35 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../site.config';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const year = new Date().getFullYear();
+---
+<footer class="site-footer wrap">
+  <hr class="rule" />
+  <div class="row">
+    <div class="id">
+      <Logo lang={lang} size="footer" />
+      <p class="label meta">{s.entity}</p>
+    </div>
+    <ul class="social label">
+      <li><a href={`https://instagram.com/${site.contact.instagram}`} rel="me noopener" target="_blank">{s.instagram}</a></li>
+      <li><a href={`https://wa.me/${site.contact.whatsapp}`} rel="noopener" target="_blank">WhatsApp</a></li>
+      <li><a href={`mailto:${site.contact.email}`}>{s.email}</a></li>
+    </ul>
+    <p class="label meta copy">© {year} {site.name[lang]}</p>
+  </div>
+</footer>
+<style>
+  .site-footer { margin-top: var(--s6); padding-bottom: var(--s4); }
+  .row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s3) var(--s4); padding-top: var(--s4); }
+  .id { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); }
+  .social { display: flex; gap: var(--s3); margin-inline-start: auto; }
+  .copy { flex-basis: auto; }
+  @media (max-width: 760px) {
+    .row { flex-direction: column; align-items: flex-start; }
+    .social { margin-inline-start: 0; }
+  }
+</style>
