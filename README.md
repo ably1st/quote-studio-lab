@@ -9,13 +9,10 @@ It is in Arabic (main language) and English.
 
 You do **not** need to write code to add or change projects. You only add folders, photos and fill in a text form.
 
-> **One-time setup (not done yet): connect GitHub → Netlify for automatic updates**
-> 1. On github.com create an empty repository named `quote-studio-lab` (private is fine) and upload this project to it
->    (or ask Claude to push it once GitHub is connected at claude.ai/connect-github).
-> 2. In Netlify: *quote-studio-lab* → **Site configuration → Build & deploy → Continuous deployment → Link repository**
->    → GitHub → choose `quote-studio-lab`. Build command `npm run build`, publish directory `dist`
->    (both are already filled in from `netlify.toml`).
-> 3. From then on, every commit to the `main` branch publishes the site automatically.
+> **Automatic updates are set up.** The code lives at `github.com/ably1st/quote-studio-lab`.
+> Netlify reads it with a *deploy key* (GitHub → repo **Settings → Deploy keys**), and a GitHub
+> *webhook* (repo **Settings → Webhooks**, pointing at a Netlify build hook) starts a new build
+> on every commit to `main`. Don't delete either of them, or the site will stop updating.
 
 ---
 
