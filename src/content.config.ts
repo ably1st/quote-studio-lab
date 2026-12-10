@@ -51,4 +51,25 @@ const projects = defineCollection({
     .strict(),
 });
 
-export const collections = { projects };
+const team = defineCollection({
+  loader: glob({
+    pattern: ['*/index.md', '!_*/**'],
+    base: './src/content/team',
+    generateId: ({ entry }) => entry.split('/')[0],
+  }),
+  schema: z
+    .object({
+      name_ar: text,
+      name_en: optionalText,
+      role_ar: optionalText,
+      role_en: optionalText,
+      bio_ar: optionalText,
+      bio_en: optionalText,
+      links: z.array(z.object({ label: text, url: z.url() })).nullable().optional().transform((v) => v ?? []),
+      order: z.number().optional().nullable(),
+      draft: z.boolean().nullable().optional().transform((v) => v ?? false),
+    })
+    .strict(),
+});
+
+export const collections = { projects, team };

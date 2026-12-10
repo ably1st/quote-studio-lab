@@ -149,6 +149,14 @@ All of these are one line in the project's `index.md`:
   Every line marked `TODO` is a placeholder waiting for real information.
 - **About page text:** `src/pages/[lang]/about.astro`, the two text blocks near the top (Arabic and English).
 - **Menu words and labels** (e.g. "Selected Work"): `src/i18n.ts`.
+  Items still marked `TODO` are hidden on the site until you fill them in.
+
+### الفريق · Team page
+Each person is one folder in `src/content/team/`, holding `index.md` (name, role, bio, links) and `photo.jpg`.
+- **Add a person:** copy `src/content/team/_template`, rename the copy (e.g. `sara-ahmed`), fill it in, add `photo.jpg`.
+  The photo is shown in black & white and resized automatically.
+- **Hide a person** (e.g. until their photo is ready): `draft: true`. Fahad's folder is set up this way now.
+- **Order:** `order: 1` shows first.
 
 ---
 

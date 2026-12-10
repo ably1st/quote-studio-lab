@@ -13,7 +13,7 @@ interface Props {
   title?: string;
   description?: string;
   image?: ImageMetadata;
-  current?: 'work' | 'about' | 'contact' | 'home';
+  current?: 'work' | 'about' | 'team' | 'contact' | 'home';
   ogType?: 'website' | 'article';
 }
 const { lang, title, description, image, current, ogType = 'website' } = Astro.props;

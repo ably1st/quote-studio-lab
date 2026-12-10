@@ -3,8 +3,8 @@ title_ar: "نادي FRC الرياضي"
 title_en: "FRC Spatial Design & Interior Finishing"
 client: "نادي FRC الرياضي (Fighter's Round Center)"
 year: 2026
-location_ar:
-location_en:
+location_ar: "عنيزة"
+location_en: "Unaizah"
 categories:
   - decor
 scope_ar: "تجهيز المساحات والديكور"

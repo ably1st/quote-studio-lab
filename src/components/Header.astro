@@ -1,12 +1,13 @@
 ---
 import Logo from './Logo.astro';
 import { t, u, altPath, type Lang } from '../i18n';
-interface Props { lang: Lang; current?: 'work' | 'about' | 'contact' | 'home' }
+interface Props { lang: Lang; current?: 'work' | 'about' | 'team' | 'contact' | 'home' }
 const { lang, current } = Astro.props;
 const s = t(lang);
 const nav = [
   { key: 'work', href: u(`${lang}/work/`), label: s.work },
   { key: 'about', href: u(`${lang}/about/`), label: s.about },
+  { key: 'team', href: u(`${lang}/team/`), label: s.team },
   { key: 'contact', href: u(`${lang}/contact/`), label: s.contact },
 ] as const;
 const path = Astro.url.pathname;

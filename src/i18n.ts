@@ -22,6 +22,9 @@ export const ui = {
   ar: {
     work: 'الأعمال',
     about: 'عن المعمل',
+    team: 'الفريق',
+    teamTitle: 'فريق المعمل',
+    teamLead: 'الأشخاص الذين يحوّلون الفكرة إلى شيء ملموس.',
     contact: 'تواصل',
     selectedWork: 'أعمال مختارة',
     allWork: 'كل الأعمال',
@@ -60,6 +63,9 @@ export const ui = {
   en: {
     work: 'Work',
     about: 'About',
+    team: 'Team',
+    teamTitle: 'Meet the Team',
+    teamLead: 'The people who turn ideas into things you can touch.',
     contact: 'Contact',
     selectedWork: 'Selected Work',
     allWork: 'All Work',
