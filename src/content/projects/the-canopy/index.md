@@ -17,7 +17,7 @@ dimensions:            # optional, e.g. "3.2 × 1.8 m"
 summary_ar: "TODO: وصف قصير من جملتين إلى أربع جمل."
 summary_en: "TODO: a short description, 2–4 sentences."
 featured: true
-order: 2
+order: 3
 photo_credit:          # optional
 draft: false
 ---

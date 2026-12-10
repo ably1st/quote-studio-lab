@@ -16,7 +16,7 @@ dimensions:            # optional, e.g. "3.2 × 1.8 m"
 summary_ar: "تنفيذ ديكورات مقهى باكيارد، إلى جانب محطة قهوة متنقلة للتأجير في المناسبات، مصنوعة من الخشب والمعدن وسهلة التركيب والفك. TODO: إكمال الوصف."
 summary_en: "Decor and interior execution for Backyard Cafe, alongside a rentable catering coffee station built in wood and metal that is easy to assemble and disassemble. TODO: complete the description."
 featured: true
-order: 1
+order: 2
 photo_credit:          # optional
 draft: false
 pairs:                 # photos shown side by side
