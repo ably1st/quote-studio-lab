@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { site } from '../../site.config';
+import { site, isSet } from '../../site.config';
 import { languages, t, type Lang } from '../../i18n';
 export function getStaticPaths() { return languages.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
@@ -28,7 +28,7 @@ const copy = {
     <div class="text">
       <p class="lead">{copy.lead}</p>
       <p class="rel">{copy.relation}</p>
-      <p class="label link"><a href={site.mainStudioUrl}>{s.visitStudio} <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span></a></p>
+      {isSet(site.mainStudioUrl) && <p class="label link"><a href={site.mainStudioUrl}>{s.visitStudio} <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span></a></p>}
     </div>
     <div class="caps">
       <h2 class="label meta">{s.capabilities}</h2>

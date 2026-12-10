@@ -23,12 +23,15 @@ export const site = {
 
   contact: {
     email: 'TODO@example.com', // TODO
-    phoneDisplay: '+966 5X XXX XXXX', // TODO
-    whatsapp: '9665XXXXXXXX', // TODO — digits only, with country code, for wa.me links
+    phoneDisplay: '+966 55 326 6115',
+    whatsapp: '966553266115', // digits only, with country code, for wa.me links
     instagram: 'TODO_handle', // TODO — without the @
     address: { ar: 'عنيزة، القصيم، المملكة العربية السعودية', en: 'Unaizah, Al Qassim, Saudi Arabia' },
     mapUrl: 'https://maps.google.com/?q=Unaizah', // TODO — paste the studio's Google Maps link
   },
 };
+
+/** True when a value is filled in (not empty, not a TODO / example placeholder). Unfilled items are hidden on the site. */
+export const isSet = (v?: string) => !!v && !/TODO|XXX|example\.com/i.test(v);
 
 export type Site = typeof site;

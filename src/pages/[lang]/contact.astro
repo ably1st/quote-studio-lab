@@ -1,17 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { site } from '../../site.config';
+import { site, isSet } from '../../site.config';
 import { languages, t, type Lang } from '../../i18n';
 export function getStaticPaths() { return languages.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
 const s = t(lang);
 const c = site.contact;
 const rows = [
-  { k: s.email, v: c.email, href: `mailto:${c.email}` },
-  { k: s.phone, v: c.phoneDisplay, href: `https://wa.me/${c.whatsapp}`, ltr: true },
-  { k: s.instagram, v: `@${c.instagram}`, href: `https://instagram.com/${c.instagram}`, ltr: true },
-  { k: s.studio, v: c.address[lang], href: c.mapUrl, extra: s.openMap },
-];
+  isSet(c.whatsapp) && { k: 'WhatsApp', v: c.phoneDisplay, href: `https://wa.me/${c.whatsapp}`, ltr: true },
+  isSet(c.email) && { k: s.email, v: c.email, href: `mailto:${c.email}` },
+  isSet(c.instagram) && { k: s.instagram, v: `@${c.instagram}`, href: `https://instagram.com/${c.instagram}`, ltr: true },
+  { k: s.studio, v: c.address[lang], href: isSet(c.mapUrl) ? c.mapUrl : 'https://maps.google.com/?q=Unaizah', extra: s.openMap },
+].filter(Boolean) as { k: string; v: string; href: string; ltr?: boolean; extra?: string }[];
 ---
 <Base lang={lang} current="contact" title={s.contact}>
   <div class="contact wrap grid12">

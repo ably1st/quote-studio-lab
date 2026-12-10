@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { site } from '../site.config';
+import { site, isSet } from '../site.config';
 import { t, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -15,9 +15,9 @@ const year = new Date().getFullYear();
       <p class="label meta">{s.entity}</p>
     </div>
     <ul class="social label">
-      <li><a href={`https://instagram.com/${site.contact.instagram}`} rel="me noopener" target="_blank">{s.instagram}</a></li>
-      <li><a href={`https://wa.me/${site.contact.whatsapp}`} rel="noopener" target="_blank">WhatsApp</a></li>
-      <li><a href={`mailto:${site.contact.email}`}>{s.email}</a></li>
+      {isSet(site.contact.instagram) && <li><a href={`https://instagram.com/${site.contact.instagram}`} rel="me noopener" target="_blank">{s.instagram}</a></li>}
+      {isSet(site.contact.whatsapp) && <li><a href={`https://wa.me/${site.contact.whatsapp}`} rel="noopener" target="_blank">WhatsApp</a></li>}
+      {isSet(site.contact.email) && <li><a href={`mailto:${site.contact.email}`}>{s.email}</a></li>}
     </ul>
     <p class="label meta copy">© {year} {site.name[lang]}</p>
   </div>
