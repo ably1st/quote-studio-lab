@@ -9,7 +9,8 @@
 title_ar: "اسم المشروع"             # required
 title_en: "Project name"             # optional — if empty, the Arabic title is shown
 
-client: "Client name"                # as it should appear — never translated
+client_ar: "اسم العميل"              # optional
+client_en: "Client name"            # optional
 year: 2025                           # required — 4 digits (or TODO)
 
 location_ar: "عنيزة"                  # optional
@@ -26,7 +27,8 @@ scope_en: "Design + fabrication + installation"
 
 materials_ar: "خشب، معدن"            # optional
 materials_en: "Wood, metal"          # optional
-dimensions: "3.2 × 1.8 m"            # optional
+dimensions_ar: "3.2 × 1.8 م"           # optional
+dimensions_en: "3.2 × 1.8 m"
 
 summary_ar: "وصف قصير من جملتين إلى أربع جمل."
 summary_en: "A short description of 2–4 sentences."

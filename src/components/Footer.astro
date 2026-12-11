@@ -16,7 +16,7 @@ const year = new Date().getFullYear();
     </div>
     <ul class="social label">
       {isSet(site.contact.instagram) && <li><a href={`https://instagram.com/${site.contact.instagram}`} rel="me noopener" target="_blank">{s.instagram}</a></li>}
-      {isSet(site.contact.whatsapp) && <li><a href={`https://wa.me/${site.contact.whatsapp}`} rel="noopener" target="_blank">WhatsApp</a></li>}
+      {isSet(site.contact.whatsapp) && <li><a href={`https://wa.me/${site.contact.whatsapp}`} rel="noopener" target="_blank">{s.whatsapp}</a></li>}
       {isSet(site.contact.email) && <li><a href={`mailto:${site.contact.email}`}>{s.email}</a></li>}
     </ul>
     <p class="label meta copy">© {year} {site.name[lang]}</p>

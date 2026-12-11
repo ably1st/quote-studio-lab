@@ -33,7 +33,7 @@ const first = people[0]?.photo;
     </header>
     <ul class="people">
       {people.map((p, i) => {
-        const name = pick(p.d, 'name', lang)!;
+        const name = pick(p.d, 'name', lang, true)!;
         const role = pick(p.d, 'role', lang);
         const bio = pick(p.d, 'bio', lang);
         return (
@@ -50,7 +50,7 @@ const first = people[0]?.photo;
               {p.d.links.length > 0 && (
                 <ul class="links label">
                   {p.d.links.map((l) => (
-                    <li><a href={l.url} target="_blank" rel="noopener" dir="ltr">{l.label}</a></li>
+                    <li><a href={l.url} target="_blank" rel="noopener">{lang === 'ar' ? l.label_ar : l.label_en}</a></li>
                   ))}
                 </ul>
               )}

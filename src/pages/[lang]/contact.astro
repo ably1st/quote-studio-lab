@@ -7,7 +7,7 @@ const lang = Astro.params.lang as Lang;
 const s = t(lang);
 const c = site.contact;
 const rows = [
-  isSet(c.whatsapp) && { k: 'WhatsApp', v: c.phoneDisplay, href: `https://wa.me/${c.whatsapp}`, ltr: true },
+  isSet(c.whatsapp) && { k: s.whatsapp, v: c.phoneDisplay, href: `https://wa.me/${c.whatsapp}`, ltr: true },
   isSet(c.email) && { k: s.email, v: c.email, href: `mailto:${c.email}` },
   isSet(c.instagram) && { k: s.instagram, v: `@${c.instagram}`, href: `https://instagram.com/${c.instagram}`, ltr: true },
   { k: s.studio, v: c.address[lang], href: isSet(c.mapUrl) ? c.mapUrl : 'https://maps.google.com/?q=Unaizah', extra: s.openMap },

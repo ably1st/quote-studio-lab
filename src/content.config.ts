@@ -23,7 +23,8 @@ const projects = defineCollection({
     .object({
       title_ar: text,
       title_en: optionalText,
-      client: optionalText,
+      client_ar: optionalText,
+      client_en: optionalText,
       year: z.union([z.number().int().min(1990).max(2100), z.literal('TODO')], {
         error: 'year must be a 4-digit year like 2025 (or the word TODO)',
       }),
@@ -38,7 +39,8 @@ const projects = defineCollection({
       scope_en: optionalText,
       materials_ar: optionalText,
       materials_en: optionalText,
-      dimensions: optionalText,
+      dimensions_ar: optionalText,
+      dimensions_en: optionalText,
       summary_ar: optionalText,
       summary_en: optionalText,
       featured: z.boolean().nullable().optional().transform((v) => v ?? false),
@@ -65,7 +67,7 @@ const team = defineCollection({
       role_en: optionalText,
       bio_ar: optionalText,
       bio_en: optionalText,
-      links: z.array(z.object({ label: text, url: z.url() })).nullable().optional().transform((v) => v ?? []),
+      links: z.array(z.object({ label_ar: text, label_en: text, url: z.url() })).nullable().optional().transform((v) => v ?? []),
       order: z.number().optional().nullable(),
       draft: z.boolean().nullable().optional().transform((v) => v ?? false),
     })

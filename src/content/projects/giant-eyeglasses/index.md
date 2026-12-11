@@ -2,19 +2,21 @@
 # Starter entry — every "TODO" is waiting for confirmed information.
 title_ar: "مجسم النظارة"
 title_en: "Giant Eyeglasses"
-client: "TODO"
-year: TODO            # TODO: e.g. 2025
-location_ar: "TODO"
-location_en: "TODO"
+client_ar:
+client_en:
+year: 2025
+location_ar:
+location_en:
 categories:
   - sculpture
-scope_ar: "TODO"
-scope_en: "TODO"
-materials_ar:          # optional
-materials_en:          # optional
-dimensions:            # optional, e.g. "3.2 × 1.8 m"
-summary_ar: "TODO: وصف قصير من جملتين إلى أربع جمل."
-summary_en: "TODO: a short description, 2–4 sentences."
+scope_ar:
+scope_en:
+materials_ar: "فوركس مطلي"
+materials_en: "Painted Forex"
+dimensions_ar: "عرض 200 سم تقريباً"
+dimensions_en: "Approx. 200 cm wide"
+summary_ar: "نظارة بحجم مكبّر يقارب عرضها مترين. تكبير شيء نحمله كل يوم يجعلنا نعيد النظر فيه، فيتحوّل من أداة مألوفة إلى عمل يستوقف المارّين."
+summary_en: "A pair of glasses enlarged to about two metres wide. Blowing up something we carry every day makes us look at it again — the familiar object turns into a piece that stops passers-by."
 featured: true
 order: 5
 photo_credit:          # optional

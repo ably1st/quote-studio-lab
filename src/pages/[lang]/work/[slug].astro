@@ -25,13 +25,13 @@ const { Content } = await render(project.entry);
 const hasBody = Boolean(project.entry.body?.trim());
 
 const meta = [
-  [s.client, d.client],
-  [s.year, String(d.year)],
+  [s.client, pick(d, 'client', lang)],
+  [s.year, typeof d.year === 'number' ? String(d.year) : undefined],
   [s.location, pick(d, 'location', lang)],
   [s.category, project.categories.map((c) => categoryLabel(c, lang)).join(' / ')],
   [s.scope, pick(d, 'scope', lang)],
   [s.materials, pick(d, 'materials', lang)],
-  [s.dimensions, d.dimensions],
+  [s.dimensions, pick(d, 'dimensions', lang)],
   [s.photo, d.photo_credit],
 ].filter(([, v]) => v) as [string, string][];
 

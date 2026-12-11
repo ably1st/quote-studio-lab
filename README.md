@@ -44,7 +44,7 @@ src/content/projects/
         01.jpg              ← gallery photos, shown in this order
         02.jpg
         03.jpg
-    the-canopy/
+    umbrella-sculpture/
         …
     _template/              ← an empty project to copy (ignored by the site)
 ```
@@ -88,9 +88,11 @@ You can do all of this **in the browser on github.com**. No software needed.
 - The project **must** have a photo named `cover` (`cover.jpg`, `cover.png` or `cover.webp`).
 - `title_ar`, `year` and `categories` are required. Everything else is optional.
 - Leave an optional field empty if you don't have it. Empty fields are simply not shown.
-- If an English field is empty, the Arabic text is shown instead, so the English page never has an empty block.
-- **Client names are never translated.** Write the name exactly as it should appear (the English name from
-  the commercial registration if there is one, otherwise the Arabic name).
+- **One language per page.** The Arabic page shows only the `_ar` fields and the English page only the `_en`
+  fields. If a field is empty in one language, it is simply hidden on that page. Only the title falls back to the
+  other language, so always fill in both `title_ar` and `title_en`.
+- Write the client in both languages: `client_ar` and `client_en`. The same goes for `dimensions_ar` and `dimensions_en`.
+- Anything still marked `TODO` is hidden automatically.
 - If you make a typo (for example `categories: - decr`), the site will **not** break. The new version simply
   won't publish, and the error message tells you which project and field to fix (see [section 8](#8-إذا-فشل-النشر--if-a-deploy-fails)).
 
@@ -279,7 +281,8 @@ Everything after `#` is a note and is ignored.
 title_ar: "اسم المشروع"             # required
 title_en: "Project name"             # optional — if empty, the Arabic title is shown
 
-client: "Client name"                # as it should appear — never translated
+client_ar: "اسم العميل"              # optional
+client_en: "Client name"            # optional
 year: 2025                           # required — 4 digits (or TODO)
 
 location_ar: "عنيزة"                  # optional
@@ -293,7 +296,8 @@ scope_en: "Design + fabrication + installation"
 
 materials_ar: "خشب، معدن"            # optional
 materials_en: "Wood, metal"          # optional
-dimensions: "3.2 × 1.8 m"            # optional
+dimensions_ar: "3.2 × 1.8 م"           # optional
+dimensions_en: "3.2 × 1.8 m"
 
 summary_ar: "وصف قصير من جملتين إلى أربع جمل."
 summary_en: "A short description of 2–4 sentences."

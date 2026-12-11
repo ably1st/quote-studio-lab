@@ -14,14 +14,14 @@ const path = Astro.url.pathname;
 ---
 <header class="site-header wrap">
   <a href={u(`${lang}/`)} class="brand" aria-label={s.home}><Logo lang={lang} /></a>
-  <nav class="nav label" aria-label="Main">
+  <nav class="nav label" aria-label={lang === 'ar' ? 'القائمة الرئيسية' : 'Main'}>
     <ul>
       {nav.map((n) => (
         <li><a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a></li>
       ))}
     </ul>
   </nav>
-  <div class="lang label" role="group" aria-label="Language / اللغة">
+  <div class="lang label" role="group" aria-label={lang === 'ar' ? 'اللغة' : 'Language'}>
     {lang === 'ar'
       ? <span aria-current="true" lang="ar">ع</span>
       : <a href={altPath(path, 'ar')} hreflang="ar" lang="ar" aria-label="العربية">ع</a>}

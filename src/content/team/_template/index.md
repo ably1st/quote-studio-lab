@@ -12,7 +12,8 @@ role_en: "Role"
 bio_ar: "نبذة قصيرة."
 bio_en: "A short bio."
 links:                       # optional
-  # - label: "Instagram"
+  # - label_ar: "إنستغرام"
+  #   label_en: "Instagram"
   #   url: "https://instagram.com/handle"
 order: 3                     # 1 shows first
 draft: false                 # true = hidden from the site

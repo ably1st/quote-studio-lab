@@ -33,10 +33,22 @@ function photosFor(slug: string): { cover: ImageMetadata; gallery: Photo[] } {
   return { cover: cover.image, gallery };
 }
 
-/** Pick the right language, falling back to Arabic (never an empty block). */
-export function pick(data: Record<string, unknown>, field: string, lang: Lang): string | undefined {
-  const v = data[`${field}_${lang}`] ?? data[`${field}_ar`] ?? data[`${field}_en`];
-  return typeof v === 'string' && v.trim() ? v : undefined;
+/** Remove "TODO …" placeholder notes so they never appear on the site. */
+export function clean(v: unknown): string | undefined {
+  if (typeof v !== 'string') return undefined;
+  const out = v.replace(/TODO[^.。\n]*\.?/g, '').replace(/\s{2,}/g, ' ').trim();
+  return out || undefined;
+}
+
+/**
+ * Pick the text for one language only — an English page never shows Arabic
+ * and an Arabic page never shows English. If a field is empty in that language
+ * it is simply hidden. Only required names (titles) fall back to the other language.
+ */
+export function pick(data: Record<string, unknown>, field: string, lang: Lang, fallback = false): string | undefined {
+  const own = clean(data[`${field}_${lang}`]);
+  if (own || !fallback) return own;
+  return clean(data[`${field}_${lang === 'ar' ? 'en' : 'ar'}`]);
 }
 
 export type Project = {
@@ -58,7 +70,7 @@ export async function getProjects(): Promise<Project[]> {
       entry,
       data: entry.data,
       categories: entry.data.categories as Category[],
-      title: (lang: Lang) => pick(entry.data, 'title', lang)!,
+      title: (lang: Lang) => pick(entry.data, 'title', lang, true)!,
       cover,
       gallery,
     };
@@ -76,4 +88,4 @@ export async function getProjects(): Promise<Project[]> {
   });
 }
 
-export const yearLabel = (y: number | 'TODO') => String(y);
+export const yearLabel = (y: number | 'TODO') => (typeof y === 'number' ? String(y) : '—');
