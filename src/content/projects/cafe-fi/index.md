@@ -1,9 +1,9 @@
 ---
 # Starter entry — every "TODO" is waiting for confirmed information.
 title_ar: "مقهى في"
-title_en: "Cafe Fi"
+title_en: "Fay Cafe"
 client_ar: "مقهى في"
-client_en: "Cafe Fi"
+client_en: "Fay Cafe"
 year: TODO            # TODO: e.g. 2025
 location_ar: "TODO"
 location_en: "TODO"
@@ -21,4 +21,10 @@ featured: false
 order:                 # optional number, 1 = first
 photo_credit:          # optional
 draft: false
+pairs:                 # photos shown side by side
+  - ["01", "02"]
+  - ["03", "04"]
+  - ["05", "06"]
+  - ["07", "08"]
+  - ["16", "17"]
 ---

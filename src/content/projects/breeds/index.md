@@ -20,5 +20,5 @@ summary_en: "TODO: a short description, 2–4 sentences."
 featured: false
 order:                 # optional number, 1 = first
 photo_credit:          # optional
-draft: false
+draft: true                # hidden until real photos of the finished trays exist
 ---

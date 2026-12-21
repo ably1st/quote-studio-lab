@@ -22,5 +22,5 @@ order: 5
 photo_credit:          # optional
 draft: false
 pairs:                 # photos shown side by side
-  - ["02", "03"]
+  - ["01", "02"]
 ---

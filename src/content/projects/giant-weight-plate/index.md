@@ -21,4 +21,6 @@ featured: true
 order: 4
 photo_credit:          # optional
 draft: false
+pairs:                 # photos shown side by side
+  - ["01", "02"]
 ---
