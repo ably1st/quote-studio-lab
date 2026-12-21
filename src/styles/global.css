@@ -1,13 +1,15 @@
 /* ==========================================================================
    Quote Studio Lab — design system
-   Black / grey / white. No shadows, no rounded corners, no accent colours.
+   A black gallery wall: the photographs are the only colour on the page.
+   Bone-white type, hairline rules. No shadows, no rounded corners, no accents.
    ========================================================================== */
 :root {
-  --paper: #fafaf8;
-  --ink: #111111;
-  --grey: #636363;
-  --line: #dadad7;
-  --tone: #ededea;
+  color-scheme: dark;
+  --paper: #000000;   /* page background */
+  --ink: #ece9e3;     /* text — warm bone white, softer than pure white on black */
+  --grey: #8c8984;    /* secondary text (≈6:1 on black) */
+  --line: #262624;    /* hairline rules */
+  --tone: #121211;    /* image frames while photos load */
 
   --s1: 8px; --s2: 16px; --s3: 24px; --s4: 48px; --s5: 96px; --s6: 160px;
   --margin: 32px;
@@ -34,6 +36,7 @@ html[lang='ar'] body { font-family: var(--font-ar); line-height: 1.75; }
 img, picture { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 a:hover { color: var(--grey); }
+::selection { background: var(--ink); color: var(--paper); }
 :focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
 ul, ol { list-style: none; margin: 0; padding: 0; }
 h1, h2, h3, p, dl, dd, figure { margin: 0; }
@@ -81,4 +84,11 @@ html.js .fade picture img.is-loaded { opacity: 1; }
 @media (max-width: 760px) { .grid12 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 main { min-height: 60vh; }
+
+/* Spotlight: hovering one project dims the others, like a lit gallery wall */
+@media (hover: hover) {
+  :is(.cards, .grid-view):has(.card-link:hover) .card-link:not(:hover) .frame img { opacity: 0.32; }
+  :is(.cards, .grid-view):has(.card-link:hover) .card-link:not(:hover) .title-m { color: var(--grey); }
+  .title-m { transition: color 0.5s ease; }
+}
 [hidden] { display: none !important; }

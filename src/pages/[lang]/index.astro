@@ -30,7 +30,7 @@ const pattern = [
 ---
 <Base lang={lang} current="home" image={hero[0]?.cover}>
   {first && <link slot="head" rel="preload" as="image" type="image/webp" imagesrcset={first.srcSet.attribute} imagesizes="100vw" fetchpriority="high" />}
-  <section class="hero wrap" aria-label={s.selectedWork}>
+  <section class="hero" aria-label={s.selectedWork}>
     <div class="slides" data-hero>
       {hero.map((p, i) => (
         <a href={u(`${lang}/work/${p.slug}/`)} class:list={['slide', { active: i === 0 }]} aria-hidden={i === 0 ? undefined : 'true'} tabindex={i === 0 ? undefined : -1}>
@@ -43,7 +43,7 @@ const pattern = [
         </a>
       ))}
     </div>
-    <div class="hero-caption label">
+    <div class="hero-caption label wrap">
       {hero.map((p, i) => (
         <p class:list={['cap', { active: i === 0 }]} aria-hidden={i === 0 ? undefined : 'true'}>
           <span>{p.title(lang)}</span><span class="sep meta" aria-hidden="true">—</span><span class="meta">{categoryLabel(p.categories[0], lang, true)}</span>
