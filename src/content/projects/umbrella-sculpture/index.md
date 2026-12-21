@@ -2,11 +2,11 @@
 # Starter entry — every "TODO" is waiting for confirmed information.
 title_ar: "مجسم الأمبريلا"
 title_en: "Umbrella Sculpture"
-client_ar:
-client_en:
+client_ar: "مقهى أوت فريم"
+client_en: "OUTFRAME Cafe"
 year: 2026
-location_ar:
-location_en:
+location_ar: "عنيزة"
+location_en: "Unaizah"
 categories:
   - sculpture
 scope_ar: "تصنيع وتركيب"

@@ -2,11 +2,11 @@
 # Starter entry — every "TODO" is waiting for confirmed information.
 title_ar: "مجسم النظارة"
 title_en: "Giant Eyeglasses"
-client_ar:
-client_en:
+client_ar: "محل نظارات إيوا"
+client_en: "Eywa — eyewear store"
 year: 2025
-location_ar:
-location_en:
+location_ar: "عنيزة"
+location_en: "Unaizah"
 categories:
   - sculpture
 scope_ar:
