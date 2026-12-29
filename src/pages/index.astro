@@ -1,16 +1,17 @@
 ---
-/* The site root sends visitors to the Arabic home page (primary language). */
+/* "/" always opens English. Cloudflare redirects before this page is read (public/_redirects); this is the fallback. */
 import { u } from '../i18n';
-const to = u('ar/');
+import { site } from '../site.config';
+const to = u('en/');
 ---
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Quote Studio Lab — ستوديو اقتباس لاب</title>
+    <title>{site.name.en}</title>
     <meta http-equiv="refresh" content={`0; url=${to}`} />
     <link rel="canonical" href={new URL(to, Astro.site).href} />
     <meta name="robots" content="noindex" />
   </head>
-  <body><a href={to}>ستوديو اقتباس لاب</a> · <a href={u('en/')}>Quote Studio Lab</a></body>
+  <body><a href={to}>{site.name.en}</a> · <a href={u('ar/')} lang="ar" dir="rtl">{site.name.ar}</a></body>
 </html>

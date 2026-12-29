@@ -1,11 +1,13 @@
 ---
 /**
- * Home: the project names, set large. No photos on arrival.
+ * Home: a full-screen slideshow of the featured projects, then every project name, set large.
  * With a mouse, resting on a name shows that project's cover beside the list.
  * Clicking a name opens the project and all its photos.
  */
 import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import Img from '../../components/Img.astro';
+import { site } from '../../site.config';
 import { getProjects } from '../../lib/projects';
 import { languages, t, u, categoryLabel, type Lang } from '../../i18n';
 
@@ -15,13 +17,45 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const s = t(lang);
 const projects = await getProjects();
+
+// Slideshow: the first 5 projects marked "featured", the same in both languages.
+const featured = projects.filter((p) => p.data.featured);
+const hero = (featured.length ? featured : projects).slice(0, 5);
+// The first slide is preloaded with high priority so it appears fast on mobile.
+const heroWidths = [640, 960, 1280, 1600, 2200].filter((w) => !hero[0] || w <= hero[0].cover.width);
+const first = hero[0] ? await getImage({ src: hero[0].cover, widths: heroWidths, format: 'webp', quality: 64 }) : null;
+
 const previews = await Promise.all(
   projects.map(async (p) => (await getImage({ src: p.cover, width: Math.min(1000, p.cover.width), format: 'webp', quality: 70 })).src),
 );
 ---
-<Base lang={lang} current="home" image={projects[0]?.cover}>
+<Base lang={lang} current="home" image={hero[0]?.cover}>
+  {first && <link slot="head" rel="preload" as="image" type="image/webp" imagesrcset={first.srcSet.attribute} imagesizes="100vw" fetchpriority="high" />}
+  <section class="hero" aria-label={s.selectedWork}>
+    <div class="slides" data-hero>
+      {hero.map((p, i) => (
+        <a href={u(`${lang}/work/${p.slug}/`)} class:list={['slide', { active: i === 0 }]} aria-hidden={i === 0 ? undefined : 'true'} tabindex={i === 0 ? undefined : -1}>
+          {i === 0 ? (
+            <img src={first!.src} srcset={first!.srcSet.attribute} sizes="100vw" alt={p.title(lang)} width={p.cover.width} height={p.cover.height} fetchpriority="high" loading="eager" decoding="async" class="ph" />
+          ) : (
+            /* Later slides are only loaded after the page has finished loading. */
+            <template data-later><Img src={p.cover} alt={p.title(lang)} sizes="100vw" fit quality={64} widths={[640, 960, 1280, 1600, 2200]} /></template>
+          )}
+        </a>
+      ))}
+    </div>
+    <div class="hero-caption label wrap">
+      {hero.map((p, i) => (
+        <p class:list={['cap', { active: i === 0 }]} aria-hidden={i === 0 ? undefined : 'true'}>
+          <span>{p.title(lang)}</span><span class="sep meta" aria-hidden="true">—</span><span class="meta">{categoryLabel(p.categories[0], lang, true)}</span>
+        </p>
+      ))}
+      {hero.length > 1 && <p class="count meta" aria-hidden="true"><span data-count>01</span> / {String(hero.length).padStart(2, '0')}</p>}
+    </div>
+  </section>
+
   <section class="home wrap" data-home>
-    <h1 class="visually-hidden">{lang === 'ar' ? 'ستوديو اقتباس لاب' : 'Quote Studio Lab'}</h1>
+    <h1 class="visually-hidden">{site.name[lang]}</h1>
     <ul class="names" role="list" aria-label={s.work}>
       {projects.map((p, i) => (
         <li>
@@ -37,7 +71,27 @@ const previews = await Promise.all(
 </Base>
 
 <style>
-  .home { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s4); padding-top: var(--s4); align-items: start; }
+  /* Full screen: the photo runs behind the header, with soft shade under the menu and caption. */
+  :global(.site-header:has(+ main .hero)) { background: none; }
+  :global(.site-header:has(+ main .hero) .lang a) { color: var(--ink); }
+  .hero { position: relative; height: 100svh; min-height: 480px; margin-top: calc(var(--header-h) * -1); }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(rgb(0 0 0 / 0.78), rgb(0 0 0 / 0.55) 10%, rgb(0 0 0 / 0) 32%, rgb(0 0 0 / 0) 70%, rgb(0 0 0 / 0.7) 92%, rgb(0 0 0 / 0.85)); }
+  .slides { position: absolute; inset: 0; overflow: hidden; background: var(--tone); }
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+  .slide.active { opacity: 1; z-index: 1; }
+  .slide :global(picture), .slide :global(img) { width: 100%; height: 100%; }
+  .slide :global(img) { object-fit: cover; }
+  .hero-caption { position: absolute; inset-inline: 0; bottom: var(--s3); z-index: 3; display: flex; justify-content: space-between; align-items: baseline; }
+  .hero-caption .meta { color: var(--ink); }
+  .cap { position: absolute; inset-inline-start: var(--margin); opacity: 0; transition: opacity 1.2s ease; }
+  .cap.active { opacity: 1; position: relative; inset-inline-start: 0; }
+  .cap .sep { padding-inline: 0.8em; }
+  .count { margin-inline-start: auto; }
+  @media (prefers-reduced-motion: reduce) { .slide, .cap { transition: none; } }
+
+
+  .home { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s4); padding-top: var(--s5); align-items: start; }
   .names a { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s3); padding-block: 0.5vw; transition: color 0.3s ease; }
   .name { font-weight: 300; font-size: clamp(28px, 3.5vw, 54px); line-height: 1.2; }
   html[lang='ar'] .name { line-height: 1.4; }
@@ -52,7 +106,7 @@ const previews = await Promise.all(
     .names:has(a:hover) a:not(:hover) { color: var(--grey); }
   }
   @media (hover: none), (max-width: 900px) {
-    .home { grid-template-columns: minmax(0, 1fr); padding-top: var(--s3); }
+    .home { grid-template-columns: minmax(0, 1fr); padding-top: var(--s4); }
     .preview { display: none; }
     .names a { display: grid; gap: 0; padding-block: 11px; }
   }
@@ -60,6 +114,47 @@ const previews = await Promise.all(
 </style>
 
 <script>
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (hero && !reduce) {
+    const slides0 = [...hero.querySelectorAll<HTMLElement>('.slide')];
+    // Load the remaining slides once the page is idle, then start the crossfade.
+    const start = () => {
+      hero.querySelectorAll<HTMLTemplateElement>('template[data-later]').forEach((tpl) => {
+        tpl.replaceWith(tpl.content.cloneNode(true));
+      });
+      hero.querySelectorAll<HTMLImageElement>('img').forEach((img) => img.classList.add('is-loaded'));
+      run();
+    };
+    if (slides0.length > 1) {
+      if (document.readyState === 'complete') setTimeout(start, 1500);
+      else window.addEventListener('load', () => setTimeout(start, 1500), { once: true });
+    }
+  }
+  function run() {
+    if (!hero) return;
+    const slides = [...hero.querySelectorAll<HTMLElement>('.slide')];
+    const caps = [...document.querySelectorAll<HTMLElement>('.hero-caption .cap')];
+    const count = document.querySelector<HTMLElement>('[data-count]');
+    let i = 0;
+    if (slides.length > 1) {
+      setInterval(() => {
+        if (document.hidden) return;
+        const next = (i + 1) % slides.length;
+        [slides, caps].forEach((set) => {
+          set[i]?.classList.remove('active');
+          set[i]?.setAttribute('aria-hidden', 'true');
+          set[next]?.classList.add('active');
+          set[next]?.removeAttribute('aria-hidden');
+        });
+        slides[i].tabIndex = -1;
+        slides[next].removeAttribute('tabindex');
+        if (count) count.textContent = String(next + 1).padStart(2, '0');
+        i = next;
+      }, 6500);
+    }
+  }
+
   const root = document.querySelector<HTMLElement>('[data-home]');
   const img = root?.querySelector<HTMLImageElement>('.preview img');
   // Covers are only downloaded when a name is pointed at or focused, never on phones.

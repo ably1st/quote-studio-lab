@@ -33,7 +33,7 @@ dimensions_en: "3.2 × 1.8 m"
 summary_ar: "وصف قصير من جملتين إلى أربع جمل."
 summary_en: "A short description of 2–4 sentences."
 
-featured: false                      # no longer used: the home page lists every project
+featured: false                      # true = show in the home page slideshow
 order:                               # optional number — 1 shows first; empty = sorted by year
 photo_credit:                        # optional, e.g. "Photo: Name"
 draft: false                         # true = hidden from the live site

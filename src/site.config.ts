@@ -3,7 +3,7 @@
  * Anything marked TODO is a placeholder waiting for real information.
  */
 export const site = {
-  name: { ar: 'ستوديو اقتباس لاب', en: 'Quote Studio Lab' },
+  name: { ar: 'مختبر ستوديو اقتباس', en: 'Quote Studio Lab' },
   parent: { ar: 'ستوديو اقتباس للفنون', en: 'Quote Studio for Arts' },
 
   /**
@@ -22,7 +22,7 @@ export const site = {
   mainStudioUrl: 'https://example.com/', // TODO
 
   contact: {
-    email: 'TODO@example.com', // TODO
+    email: 'info@quotestudiolab.com',
     phoneDisplay: '+966 55 326 6115',
     whatsapp: '966553266115', // digits only, with country code, for wa.me links
     instagram: 'TODO_handle', // TODO — without the @

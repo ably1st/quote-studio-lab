@@ -6,19 +6,16 @@ export function getStaticPaths() { return languages.map((lang) => ({ params: { l
 const lang = Astro.params.lang as Lang;
 const s = t(lang);
 
-// TODO: review / replace this text with the final wording.
 const copy = {
   ar: {
-    title: 'عن المعمل',
-    lead: 'ستوديو اقتباس لاب هو ذراع التصنيع والإنتاج في ستوديو اقتباس للفنون بعنيزة، القصيم. ننفّذ الديكورات والتصاميم الداخلية، ونصنع الأعمال الفنية والمجسمات الكبيرة ونماذج العرض، ونقدّم خدمات الطباعة ثلاثية الأبعاد — في الغالب لعملاء تجاريين مثل المقاهي والعلامات التجارية.',
-    relation: 'المعمل كيان مستقل تحت مظلة ستوديو اقتباس للفنون، المساحة الفنية متعددة التخصصات وقاعة العرض التي أسسها الفنان عبدالله الغاشم.',
-    caps: ['التصنيع', 'أعمال الخشب', 'أعمال المعادن', 'الطباعة ثلاثية الأبعاد (بامبو لاب)', 'التركيب في الموقع'],
+    title: 'عن المختبر',
+    lead: 'مختبر ستوديو اقتباس مختبر للتصميم والتصنيع في عنيزة. نطوّر الأفكار ونختبر المواد وننفّذ المساحات الداخلية والمجسمات ونماذج العرض والقطع المطبوعة ثلاثياً للعلامات التجارية والمساحات.',
+    caps: ['التصنيع', 'أعمال الخشب', 'أعمال المعادن', 'الطباعة ثلاثية الأبعاد', 'التركيب في الموقع'],
   },
   en: {
     title: 'About the Lab',
-    lead: 'Quote Studio Lab is the fabrication and production branch of Quote Studio for Arts in Unaizah, Al Qassim. We execute decor and interiors, build art pieces, large sculptures and display models, and offer 3D printing — mostly for commercial clients such as cafés and brands.',
-    relation: 'The Lab is a separate entity under Quote Studio for Arts, the multidisciplinary art space and exhibition venue founded by artist Abdullah Alghashim.',
-    caps: ['Fabrication', 'Woodwork', 'Metalwork', '3D printing (Bambu Lab)', 'On-site installation'],
+    lead: 'Quote Studio Lab is a design and fabrication lab in Unaizah, Saudi Arabia. We develop ideas, test materials and build interiors, sculptures, display models and 3D-printed pieces for brands and spaces.',
+    caps: ['Fabrication', 'Woodwork', 'Metalwork', '3D printing', 'On-site installation'],
   },
 }[lang];
 ---
@@ -27,7 +24,6 @@ const copy = {
     <h1 class="title-xl head">{copy.title}</h1>
     <div class="text">
       <p class="lead">{copy.lead}</p>
-      <p class="rel">{copy.relation}</p>
       {isSet(site.mainStudioUrl) && <p class="label link"><a href={site.mainStudioUrl}>{s.visitStudio} <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span></a></p>}
     </div>
     <div class="caps">
@@ -42,7 +38,6 @@ const copy = {
   .text { grid-column: 1 / span 7; display: grid; gap: var(--s3); max-width: 64ch; }
   .lead { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.6; font-weight: 300; }
   html[lang='ar'] .lead { line-height: 1.9; }
-  .rel { color: var(--grey); }
   .link { margin-top: var(--s2); }
   .link a { border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
   .caps { grid-column: 9 / span 4; }

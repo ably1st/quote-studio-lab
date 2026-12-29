@@ -17,7 +17,7 @@ const year = new Date().getFullYear();
     <ul class="social label">
       {isSet(site.contact.instagram) && <li><a href={`https://instagram.com/${site.contact.instagram}`} rel="me noopener" target="_blank">{s.instagram}</a></li>}
       {isSet(site.contact.whatsapp) && <li><a href={`https://wa.me/${site.contact.whatsapp}`} rel="noopener" target="_blank">{s.whatsapp}</a></li>}
-      {isSet(site.contact.email) && <li><a href={`mailto:${site.contact.email}`}>{s.email}</a></li>}
+      {isSet(site.contact.email) && <li><a class="mail" href={`mailto:${site.contact.email}`} aria-label={`${s.email}: ${site.contact.email}`} dir="ltr">{site.contact.email}</a></li>}
     </ul>
     <p class="label meta copy">© {year} {site.name[lang]}</p>
   </div>
@@ -26,7 +26,8 @@ const year = new Date().getFullYear();
   .site-footer { margin-top: var(--s6); padding-bottom: var(--s4); }
   .row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s3) var(--s4); padding-top: var(--s4); }
   .id { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); }
-  .social { display: flex; gap: var(--s3); margin-inline-start: auto; }
+  .social { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s3); margin-inline-start: auto; }
+  .mail { text-transform: none; letter-spacing: 0.04em; font-size: 13px; font-family: var(--font-en); }
   .copy { flex-basis: auto; }
   @media (max-width: 760px) {
     .row { flex-direction: column; align-items: flex-start; }

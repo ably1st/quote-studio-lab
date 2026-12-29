@@ -1,6 +1,6 @@
 ---
 title_ar: "نادي FRC الرياضي"
-title_en: "FRC Spatial Design & Interior Finishing"
+title_en: "FRC Gym"
 client_ar: "نادي FRC الرياضي"
 client_en: "FRC — Fighter's Round Center"
 year: 2026

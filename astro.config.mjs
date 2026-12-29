@@ -24,7 +24,7 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [
     sitemap({
-      i18n: { defaultLocale: 'ar', locales: { ar: 'ar-SA', en: 'en' } },
+      i18n: { defaultLocale: 'en', locales: { ar: 'ar-SA', en: 'en' } },
       filter: (page) => /\/(ar|en)\//.test(page),
     }),
   ],
