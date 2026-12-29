@@ -5,7 +5,12 @@
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "quote-studio-lab",
   "compatibility_date": "2026-12-01",
-  "workers_dev": true, // free *.workers.dev address, for checking the site before the domain is attached
+  "workers_dev": true, // free *.workers.dev address, useful for checking the site
+  // The domain is registered in the same Cloudflare account, so each deploy attaches it (DNS + HTTPS) automatically.
+  "routes": [
+    { "pattern": "quotestudiolab.com", "custom_domain": true },
+    { "pattern": "www.quotestudiolab.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "html_handling": "force-trailing-slash",
