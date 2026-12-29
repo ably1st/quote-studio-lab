@@ -11,3 +11,10 @@
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# The site now lives on Cloudflare at quotestudiolab.com. Old links go there.
+[[redirects]]
+  from = "/*"
+  to = "https://quotestudiolab.com/:splat"
+  status = 301
+  force = true
