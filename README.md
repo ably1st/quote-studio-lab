@@ -4,7 +4,7 @@
 This is the portfolio website of **Quote Studio Lab**, the fabrication branch of Quote Studio for Arts.
 It is in Arabic (main language) and English.
 
-- Live site: **https://quote-studio-lab.netlify.app** (Arabic: `/ar/`, English: `/en/`)
+- Live site: **https://quotestudiolab.com** (Arabic: `/ar/`, English: `/en/`)
 - Every time a change is saved to GitHub, the site rebuilds itself and goes live in about 1–2 minutes.
 
 You do **not** need to write code to add or change projects. You only add folders, photos and fill in a text form.
@@ -110,7 +110,7 @@ You never need to resize or compress photos yourself.
 
 | What | How |
 |------|-----|
-| **Main photo** | name it `cover.jpg`. It is used on the home page, the Work grid, the top of the project page and the share preview on WhatsApp/X/Instagram. |
+| **Main photo** | name it `cover.jpg`. It appears on the home page when the mouse rests on the project name, in the Work grid, the top of the project page and the share preview on WhatsApp/X/Instagram. |
 | **Gallery photos** | name them `01.jpg`, `02.jpg`, `03.jpg` … They show in that order, full width, one under another. |
 | **Add a photo** | upload it with the next number (e.g. `05.jpg`). |
 | **Replace a photo** | upload a new file with the **same name**. GitHub asks to replace it, so say yes. |
@@ -122,7 +122,7 @@ You never need to resize or compress photos yourself.
 - Format: JPG (PNG/WebP also work). **iPhone HEIC photos are not supported**, so export as JPG first
   (on iPhone: Settings → Camera → Formats → *Most Compatible*, or share/export as JPG).
 - Size: the original is fine. At least **2000 px** on the long side looks sharp on large screens.
-- Cover photo: **landscape (horizontal)** works best, because it fills the home page hero.
+- Cover photo: **landscape (horizontal)** works best, because it is cropped to landscape in the Work grid.
 - Gallery: mix of landscape and portrait is fine. Portrait photos look best **in pairs**.
 - Keep files under about 20 MB each.
 
@@ -136,11 +136,10 @@ All of these are one line in the project's `index.md`:
 |---|---|
 | **Hide** a project (keep it, but not on the live site) | `draft: true` |
 | Show it again | `draft: false` |
-| **Feature** it on the home page (hero slideshow + Selected Work) | `featured: true` |
 | Put it **first** in the lists | `order: 1` (then `order: 2` for the next, etc.) |
 | Let the site sort it by year (newest first) | leave `order:` empty |
 
-- The home hero shows up to the **first 5 featured** projects (in `order`).
+- The home page lists the names of **all** visible projects, in this order. (`featured:` is no longer used.)
 - **Delete a project completely:** delete its folder.
 
 ---
@@ -302,7 +301,7 @@ dimensions_en: "3.2 × 1.8 m"
 summary_ar: "وصف قصير من جملتين إلى أربع جمل."
 summary_en: "A short description of 2–4 sentences."
 
-featured: false                      # true = show on the home page
+featured: false                      # no longer used: the home page lists every project
 order:                               # optional number — 1 shows first
 photo_credit:                        # optional
 draft: false                         # true = hidden from the live site
