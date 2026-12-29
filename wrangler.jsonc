@@ -5,6 +5,7 @@
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "quote-studio-lab",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true, // free *.workers.dev address, for checking the site before the domain is attached
   "assets": {
     "directory": "./dist",
     "html_handling": "force-trailing-slash",

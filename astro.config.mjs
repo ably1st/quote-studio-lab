@@ -11,7 +11,10 @@ import sitemap from '@astrojs/sitemap';
  *              "/"     → the site is at the root (e.g. a subdomain lab.example.com)
  *              "/lab"  → the site is a section of the main site (example.com/lab/)
  */
-const SITE_URL = process.env.SITE_URL || 'https://quote-studio-lab.netlify.app';
+// Cloudflare sets WORKERS_CI during its builds; the old Netlify address keeps its own links until it is retired.
+const SITE_URL =
+  process.env.SITE_URL ||
+  (process.env.WORKERS_CI ? 'https://quotestudiolab.com' : 'https://quote-studio-lab.netlify.app');
 const BASE_PATH = process.env.BASE_PATH || '/';
 
 export default defineConfig({
