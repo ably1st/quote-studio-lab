@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Img from '../../../components/Img.astro';
 import { getProjects, pick, type Project } from '../../../lib/projects';
+import { whatsapp } from '../../../site.config';
 import { languages, t, u, categoryLabel, type Lang } from '../../../i18n';
 
 export async function getStaticPaths() {
@@ -28,8 +29,11 @@ const meta = [
   [s.client, pick(d, 'client', lang)],
   [s.year, typeof d.year === 'number' ? String(d.year) : undefined],
   [s.location, pick(d, 'location', lang)],
+  [s.area, pick(d, 'area', lang)],
+  [s.duration, pick(d, 'duration', lang)],
   [s.category, project.categories.map((c) => categoryLabel(c, lang)).join(' / ')],
   [s.scope, pick(d, 'scope', lang)],
+  [s.did, pick(d, 'did', lang)],
   [s.materials, pick(d, 'materials', lang)],
   [s.dimensions, pick(d, 'dimensions', lang)],
   [s.photo, d.photo_credit],
@@ -43,17 +47,19 @@ for (const [a, b] of d.pairs) {
   if (byName.has(a) && byName.has(b)) { pairOf.set(a, b); paired.add(a); paired.add(b); }
 }
 type Block = { kind: 'single'; items: Project['gallery'] } | { kind: 'pair'; items: Project['gallery'] };
+const making = new Set(d.making);
 const blocks: Block[] = [];
+const makingBlocks: Block[] = [];
 for (const g of project.gallery) {
-  if (pairOf.has(g.name)) blocks.push({ kind: 'pair', items: [g, byName.get(pairOf.get(g.name)!)!] });
-  else if (!paired.has(g.name)) blocks.push({ kind: 'single', items: [g] });
+  const blocksFor = making.has(g.name) ? makingBlocks : blocks;
+  if (pairOf.has(g.name)) blocksFor.push({ kind: 'pair', items: [g, byName.get(pairOf.get(g.name)!)!] });
+  else if (!paired.has(g.name)) blocksFor.push({ kind: 'single', items: [g] });
 }
-let n = 1;
-const alt = () => s.imageOf(title, ++n);
+const sections = [{ blocks }, { blocks: makingBlocks, heading: s.making }].filter((x, i) => i === 0 || x.blocks.length);
 const nextTitle = next.title(lang);
 const arrow = lang === 'ar' ? '←' : '→';
 ---
-<Base lang={lang} current="work" title={title} description={summary} image={project.cover} ogType="article">
+<Base lang={lang} current="work" title={title} description={summary} image={project.share} ogType="article">
   <article class="project wrap">
     <header class="p-head">
       <h1 class="title-xl">{title}</h1>
@@ -76,22 +82,27 @@ const arrow = lang === 'ar' ? '←' : '→';
       )}
     </div>
 
-    <div class="images">
-      <figure class="full">
-        <Img src={project.cover} alt={title} sizes="(max-width: 760px) 100vw, calc(100vw - 64px)" eager />
-      </figure>
-      {blocks.map((b) =>
-        b.kind === 'single' ? (
-          <figure class="full"><Img src={b.items[0].image} alt={alt()} sizes="(max-width: 760px) 100vw, calc(100vw - 64px)" /></figure>
-        ) : (
-          <div class="pair">
-            {b.items.map((g) => <figure><Img src={g.image} alt={alt()} sizes="(max-width: 760px) 100vw, 50vw" /></figure>)}
-          </div>
-        ),
-      )}
-    </div>
+    {sections.map((sec, i) => (
+      <section class="images">
+        {sec.heading && <h2 class="making">{sec.heading}</h2>}
+        {i === 0 && (
+          <figure class="full">
+            <Img src={project.cover} alt={project.alt('cover', lang)} sizes="(max-width: 760px) 100vw, calc(100vw - 64px)" eager />
+          </figure>
+        )}
+        {sec.blocks.map((b) =>
+          b.kind === 'single' ? (
+            <figure class="full"><Img src={b.items[0].image} alt={project.alt(b.items[0].name, lang)} sizes="(max-width: 760px) 100vw, calc(100vw - 64px)" /></figure>
+          ) : (
+            <div class="pair">
+              {b.items.map((g) => <figure><Img src={g.image} alt={project.alt(g.name, lang)} sizes="(max-width: 760px) 100vw, 50vw" /></figure>)}
+            </div>
+          ),
+        )}
+      </section>
+    ))}
 
-    <p class="cta"><a href={u(`${lang}/contact/`)}>{s.cta} <span aria-hidden="true">{arrow}</span></a></p>
+    <p class="cta"><a href={whatsapp(s.similarMsg(title))} target="_blank" rel="noopener">{s.similar} <span aria-hidden="true">{arrow}</span></a></p>
 
     <nav class="p-nav label" aria-label={s.nextProject}>
       <hr class="rule" />
@@ -124,6 +135,7 @@ const arrow = lang === 'ar' ? '←' : '→';
   .images figure :global(img) { width: 100%; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: start; }
 
+  .making { font-weight: 300; font-size: clamp(22px, 2.4vw, 32px); margin-bottom: calc(var(--s3) * -1); }
   .cta { margin-top: var(--s6); font-weight: 300; font-size: clamp(22px, 2.4vw, 32px); }
   .p-nav { margin-top: var(--s4); }
   .p-nav-row { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s3); padding-top: var(--s3); }

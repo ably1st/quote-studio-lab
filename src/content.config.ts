@@ -35,6 +35,12 @@ const projects = defineCollection({
           error: `each category must be one of: ${categoryKeys.join(', ')}`,
         }))
         .min(1, 'add at least one category'),
+      area_ar: optionalText,
+      area_en: optionalText,
+      duration_ar: optionalText,
+      duration_en: optionalText,
+      did_ar: optionalText,
+      did_en: optionalText,
       scope_ar: optionalText,
       scope_en: optionalText,
       materials_ar: optionalText,
@@ -47,6 +53,14 @@ const projects = defineCollection({
       order: z.number().optional().nullable(),
       photo_credit: optionalText,
       draft: z.boolean().nullable().optional().transform((v) => v ?? false),
+      /** true = listed under "Lab Experiments" at the end of the Work page */
+      experiment: z.boolean().nullable().optional().transform((v) => v ?? false),
+      /** Optional: which part of the cover the Work grid keeps, e.g. "50% 20%" (across, down) */
+      focus: optionalText,
+      /** Optional: workshop photos, grouped under "In the making" */
+      making: z.array(photoName).nullable().optional().transform((v) => v ?? []),
+      /** Optional: what each photo shows, e.g.  alt: { "01": { en: "…", ar: "…" } } */
+      alt: z.record(photoName, z.object({ en: optionalText, ar: optionalText }).strict()).nullable().optional().transform((v) => v ?? {}),
       /** Optional: photos to show side by side, e.g.  pairs: [["01", "02"]] */
       pairs: z.array(z.tuple([photoName, photoName])).nullable().optional().transform((v) => v ?? []),
     })

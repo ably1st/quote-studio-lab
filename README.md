@@ -105,7 +105,7 @@ You can do all of this **in the browser on github.com**. No software needed.
 - resizes them for phones, tablets and large screens,
 - converts them to the modern, light WebP format (with a JPEG backup for old browsers),
 - loads them only when needed (lazy loading),
-- writes the image description (alt text) from the project title.
+- uses the photo descriptions you write under `alt:` (without one, it uses the project title and a number).
 
 You never need to resize or compress photos yourself.
 
@@ -117,6 +117,8 @@ You never need to resize or compress photos yourself.
 | **Replace a photo** | upload a new file with the **same name**. GitHub asks to replace it, so say yes. |
 | **Reorder photos** | the order follows the numbers, so give the photos new numbers. On github.com photos can't be renamed: delete the ones you want to move and upload them again with their new numbers. (On a computer, just rename the files.) |
 | **Remove a photo** | open it on GitHub → **⋯ → Delete file**. |
+| **Share preview** | optional: add `share.jpg` (1200 × 630) if the automatic crop of the cover looks wrong. |
+| **Cover crop in the grid** | optional: `focus: "50% 20%"` in `index.md` keeps the upper part in view. |
 | **Two photos side by side** | in `index.md` add `pairs:` with the two names, e.g. `- ["02", "03"]`. |
 
 **Recommended photos**
@@ -140,7 +142,7 @@ All of these are one line in the project's `index.md`:
 | Put it **first** in the lists | `order: 1` (then `order: 2` for the next, etc.) |
 | Let the site sort it by year (newest first) | leave `order:` empty |
 
-- The Work page lists the names of **all** visible projects, in this order. The photos appear inside each project, and in the Work page's Grid view. (`featured:` is not used.)
+- The Work page opens on the photo grid; Index shows names only. Projects marked `experiment: true` come last, under "Lab Experiments". A category with no projects is hidden until it has one. (`featured:` is not used.)
 - **Delete a project completely:** delete its folder.
 
 ---
@@ -291,6 +293,13 @@ location_en: "Unaizah"               # optional
 categories:                          # required — one or more of: decor, art, sculpture, 3d-printing, drawings
   - decor
 
+area_ar:                             # optional — e.g. "نحو 800 متر مربع"
+area_en:                             # optional — e.g. "Approx. 800 m²"
+duration_ar:                         # optional
+duration_en:
+did_ar:                              # optional — "What we did"
+did_en:
+
 scope_ar: "تصميم + تصنيع + تركيب"     # optional
 scope_en: "Design + fabrication + installation"
 
@@ -306,6 +315,12 @@ featured: false                      # not used
 order:                               # optional number — 1 shows first
 photo_credit:                        # optional
 draft: false                         # true = hidden from the live site
+
+experiment: false                    # true = under "Lab Experiments" on the Work page
+making:                              # optional — workshop photos, grouped under "In the making"
+  # - "05"
+alt:                                 # optional — what each photo shows
+  # "01": { en: "Lit sign above the bar", ar: "لوحة مضيئة فوق البار" }
 
 pairs:                               # optional — photos shown side by side
   # - ["02", "03"]

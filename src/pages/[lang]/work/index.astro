@@ -11,45 +11,67 @@ const lang = Astro.params.lang as Lang;
 const s = t(lang);
 const projects = await getProjects();
 
-const counts = Object.fromEntries(categoryKeys.map((c) => [c, projects.filter((p) => p.categories.includes(c)).length]));
+const main = projects.filter((p) => !p.experiment);
+const experiments = projects.filter((p) => p.experiment);
+// Filters: categories with at least one project, then the experiments.
+const filters = [
+  ...categoryKeys.map((c) => ({ key: c as string, label: categoryLabel(c, lang), n: main.filter((p) => p.categories.includes(c)).length })),
+  { key: 'experiments', label: s.experiments, n: experiments.length },
+].filter((f) => f.n > 0);
+const groups = [
+  { items: main, heading: undefined },
+  { items: experiments, heading: s.experiments },
+].filter((g) => g.items.length);
+const keys = (p: (typeof projects)[number]) => (p.experiment ? 'experiments' : p.categories.join(' '));
 ---
-<Base lang={lang} current="work" title={s.work} image={projects[0]?.cover}>
+<Base lang={lang} current="work" title={s.work} description={s.workDesc} image={projects[0]?.cover}>
   <div class="work wrap" data-work>
     <h1 class="visually-hidden">{s.work}</h1>
     <aside class="filters" aria-label={s.filter}>
       <ul class="cats label" role="list">
         <li><a href={u(`${lang}/work/`)} data-filter="all" aria-current="true">{s.all}</a></li>
-        {categoryKeys.map((c) => (
-          <li><a href={u(`${lang}/work/?category=${c}`)} data-filter={c}>{categoryLabel(c, lang)}<span class="n meta">{counts[c]}</span></a></li>
+        {filters.map((f) => (
+          <li><a href={u(`${lang}/work/?category=${f.key}`)} data-filter={f.key}>{f.label}<span class="n meta">{f.n}</span></a></li>
         ))}
       </ul>
     </aside>
 
     <div class="content">
       <div class="toolbar label" role="group" aria-label={s.view}>
-        <button type="button" data-view="index" aria-pressed="true">{s.index}</button>
+        <button type="button" data-view="grid" aria-pressed="true">{s.grid}</button>
         <span class="bar" aria-hidden="true">|</span>
-        <button type="button" data-view="grid" aria-pressed="false">{s.grid}</button>
+        <button type="button" data-view="index" aria-pressed="false">{s.index}</button>
       </div>
 
-      <!-- Names first: photos appear in the grid view or inside a project. -->
-      <section data-panel="index" aria-label={s.index}>
-        <ul class="names" role="list">
-          {projects.map((p) => (
-            <li data-categories={p.categories.join(' ')}>
-              <a href={u(`${lang}/work/${p.slug}/`)}>
-                <span class="name">{p.title(lang)}</span>
-                <span class="cat meta">{p.categories.map((c) => categoryLabel(c, lang, true)).join(' / ')}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+      <section data-panel="grid" aria-label={s.grid}>
+        {groups.map((g) => (
+          <div class="group" data-group>
+            {g.heading && <h2 class="g-head">{g.heading}</h2>}
+            <div class="grid-view">
+              {g.items.map((p, i) => (
+                <div class="item" data-categories={keys(p)}>
+                  <ProjectCard project={p} lang={lang} ratio="4/3" sizes="(max-width: 760px) 100vw, 40vw" headingLevel={g.heading ? 'h3' : 'h2'} eager={!g.heading && i === 0} />
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </section>
 
-      <section class="grid-view" data-panel="grid" aria-label={s.grid} hidden>
-        {projects.map((p) => (
-          <div class="item" data-categories={p.categories.join(' ')}>
-            <ProjectCard project={p} lang={lang} ratio="4/3" sizes="(max-width: 760px) 100vw, 40vw" headingLevel="h2" />
+      <section data-panel="index" aria-label={s.index} hidden>
+        {groups.map((g) => (
+          <div class="group" data-group>
+            {g.heading && <h2 class="g-head">{g.heading}</h2>}
+            <ul class="names" role="list">
+              {g.items.map((p) => (
+                <li data-categories={keys(p)}>
+                  <a href={u(`${lang}/work/${p.slug}/`)}>
+                    <span class="name">{p.title(lang)}</span>
+                    <span class="cat meta">{p.categories.map((c) => categoryLabel(c, lang, true)).join(' / ')}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </section>
@@ -66,7 +88,7 @@ const counts = Object.fromEntries(categoryKeys.map((c) => [c, projects.filter((p
   .cats a { color: var(--grey); display: inline-flex; gap: 0.6em; align-items: baseline; }
   .cats a:hover, .cats a[aria-current='true'] { color: var(--ink); }
   .cats a[aria-current='true'] { border-bottom: 1px solid var(--ink); }
-  .cats .n { font-size: 10px; letter-spacing: 0.1em; }
+  .cats .n { font-size: 13px; letter-spacing: 0.1em; }
 
   .toolbar { display: flex; gap: 0.7em; align-items: center; margin-bottom: var(--s4); }
   .toolbar button { color: var(--grey); letter-spacing: inherit; text-transform: inherit; font-size: inherit; }
@@ -74,6 +96,8 @@ const counts = Object.fromEntries(categoryKeys.map((c) => [c, projects.filter((p
   .toolbar .bar { color: var(--line); }
 
   .grid-view { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); row-gap: var(--s5); }
+  .group + .group { margin-top: var(--s5); padding-top: var(--s3); border-top: 1px solid var(--line); }
+  .g-head { font-weight: 300; font-size: clamp(22px, 2.4vw, 32px); margin-bottom: var(--s4); }
   .item[hidden] { display: none; }
 
   .names a { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s3); padding-block: 0.4vw; transition: color 0.3s ease; }
@@ -102,7 +126,7 @@ const counts = Object.fromEntries(categoryKeys.map((c) => [c, projects.filter((p
     const empty = root.querySelector<HTMLElement>('.empty')!;
     const params = new URLSearchParams(location.search);
     let cat = params.get('category') || 'all';
-    let view = params.get('view') === 'grid' ? 'grid' : 'index';
+    let view = params.get('view') === 'index' ? 'index' : 'grid';
 
     const apply = (push = false) => {
       if (!links.some((l) => l.dataset.filter === cat)) cat = 'all';
@@ -113,19 +137,20 @@ const counts = Object.fromEntries(categoryKeys.map((c) => [c, projects.filter((p
         el.hidden = !ok;
         if (ok && el.closest('[data-panel]')?.getAttribute('data-panel') === view) shown++;
       });
+      root.querySelectorAll<HTMLElement>('[data-group]').forEach((g) => (g.hidden = !g.querySelector('[data-categories]:not([hidden])')));
       panels.forEach((p) => (p.hidden = p.dataset.panel !== view));
       viewBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
       empty.hidden = shown > 0;
       if (push) {
         const q = new URLSearchParams();
         if (cat !== 'all') q.set('category', cat);
-        if (view !== 'index') q.set('view', view);
+        if (view !== 'grid') q.set('view', view);
         const qs = q.toString();
         history.replaceState(null, '', location.pathname + (qs ? `?${qs}` : ''));
       }
     };
     links.forEach((l) => l.addEventListener('click', (e) => { e.preventDefault(); cat = l.dataset.filter || 'all'; apply(true); }));
-    viewBtns.forEach((b) => b.addEventListener('click', () => { view = b.dataset.view || 'index'; apply(true); }));
+    viewBtns.forEach((b) => b.addEventListener('click', () => { view = b.dataset.view || 'grid'; apply(true); }));
     apply();
   }
 </script>

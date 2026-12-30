@@ -25,11 +25,14 @@ export const site = {
     email: 'info@quotestudiolab.com',
     phoneDisplay: '+966 55 326 6115',
     whatsapp: '966553266115', // digits only, with country code, for wa.me links
-    instagram: 'TODO_handle', // TODO — without the @
+    instagram: 'quotestudiolab', // without the @
     address: { ar: 'عنيزة، القصيم، المملكة العربية السعودية', en: 'Unaizah, Al Qassim, Saudi Arabia' },
-    mapUrl: 'https://maps.google.com/?q=Unaizah', // TODO — paste the studio's Google Maps link
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Quote%20Studio%20For%20Arts%20Unayzah%2056468',
   },
 };
+
+/** WhatsApp link that opens with a message already written. */
+export const whatsapp = (text: string) => `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(text)}`;
 
 /** True when a value is filled in (not empty, not a TODO / example placeholder). Unfilled items are hidden on the site. */
 export const isSet = (v?: string) => !!v && !/TODO|XXX|example\.com/i.test(v);

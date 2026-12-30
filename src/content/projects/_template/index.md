@@ -23,6 +23,13 @@ categories:                          # required — one or more of:
                                      #   3d-printing  = طباعة ثلاثية الأبعاد / 3D Printing
                                      #   drawings     = مخططات ورسومات هندسية / Plans & Technical Drawings
 
+area_ar:                             # optional — e.g. "نحو 800 متر مربع"
+area_en:                             # optional — e.g. "Approx. 800 m²"
+duration_ar:                         # optional
+duration_en:
+did_ar:                              # optional — "What we did"
+did_en:
+
 scope_ar: "تصميم + تصنيع + تركيب"     # optional
 scope_en: "Design + fabrication + installation"
 
@@ -38,6 +45,12 @@ featured: false                      # not used
 order:                               # optional number — 1 shows first; empty = sorted by year
 photo_credit:                        # optional, e.g. "Photo: Name"
 draft: false                         # true = hidden from the live site
+
+experiment: false                    # true = under "Lab Experiments" on the Work page
+making:                              # optional — workshop photos, grouped under "In the making"
+  # - "05"
+alt:                                 # optional — what each photo shows
+  # "01": { en: "Lit sign above the bar", ar: "لوحة مضيئة فوق البار" }
 
 pairs:                               # optional — photos shown side by side
   # - ["02", "03"]
