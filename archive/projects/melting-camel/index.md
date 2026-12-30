@@ -18,7 +18,6 @@ summary_ar: "يتأمل العمل علاقة الجمل ببيئته الصحر
 summary_en: "A study of how the camel relates to its desert environment. The camel appears to be melting, symbolising the ever-changing desert and the challenge of adaptation, while the reflective base blurs the line between solid and liquid, survival and transformation."
 featured: false
 order: 10
-experiment: true         # shown under "Lab Experiments"
 photo_credit:
 draft: false
 pairs:                 # photos shown side by side

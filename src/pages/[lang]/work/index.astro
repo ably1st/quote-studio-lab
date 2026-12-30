@@ -11,18 +11,10 @@ const lang = Astro.params.lang as Lang;
 const s = t(lang);
 const projects = await getProjects();
 
-const main = projects.filter((p) => !p.experiment);
-const experiments = projects.filter((p) => p.experiment);
-// Filters: categories with at least one project, then the experiments.
-const filters = [
-  ...categoryKeys.map((c) => ({ key: c as string, label: categoryLabel(c, lang), n: main.filter((p) => p.categories.includes(c)).length })),
-  { key: 'experiments', label: s.experiments, n: experiments.length },
-].filter((f) => f.n > 0);
-const groups = [
-  { items: main, heading: undefined },
-  { items: experiments, heading: s.experiments },
-].filter((g) => g.items.length);
-const keys = (p: (typeof projects)[number]) => (p.experiment ? 'experiments' : p.categories.join(' '));
+// Only categories with at least one project, in the order set in src/i18n.ts.
+const filters = categoryKeys
+  .map((key) => ({ key, label: categoryLabel(key, lang), n: projects.filter((p) => p.categories.includes(key)).length }))
+  .filter((f) => f.n > 0);
 ---
 <Base lang={lang} current="work" title={s.work} description={s.workDesc} image={projects[0]?.cover}>
   <div class="work wrap" data-work>
@@ -43,37 +35,25 @@ const keys = (p: (typeof projects)[number]) => (p.experiment ? 'experiments' : p
         <button type="button" data-view="index" aria-pressed="false">{s.index}</button>
       </div>
 
-      <section data-panel="grid" aria-label={s.grid}>
-        {groups.map((g) => (
-          <div class="group" data-group>
-            {g.heading && <h2 class="g-head">{g.heading}</h2>}
-            <div class="grid-view">
-              {g.items.map((p, i) => (
-                <div class="item" data-categories={keys(p)}>
-                  <ProjectCard project={p} lang={lang} ratio="4/3" sizes="(max-width: 760px) 100vw, 40vw" headingLevel={g.heading ? 'h3' : 'h2'} eager={!g.heading && i === 0} />
-                </div>
-              ))}
-            </div>
+      <section data-panel="grid" aria-label={s.grid} class="grid-view">
+        {projects.map((p, i) => (
+          <div class="item" data-categories={p.categories.join(' ')}>
+            <ProjectCard project={p} lang={lang} ratio="4/3" sizes="(max-width: 760px) 100vw, 40vw" headingLevel="h2" eager={i === 0} />
           </div>
         ))}
       </section>
 
       <section data-panel="index" aria-label={s.index} hidden>
-        {groups.map((g) => (
-          <div class="group" data-group>
-            {g.heading && <h2 class="g-head">{g.heading}</h2>}
-            <ul class="names" role="list">
-              {g.items.map((p) => (
-                <li data-categories={keys(p)}>
-                  <a href={u(`${lang}/work/${p.slug}/`)}>
-                    <span class="name">{p.title(lang)}</span>
-                    <span class="cat meta">{p.categories.map((c) => categoryLabel(c, lang, true)).join(' / ')}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <ul class="names" role="list">
+          {projects.map((p) => (
+            <li data-categories={p.categories.join(' ')}>
+              <a href={u(`${lang}/work/${p.slug}/`)}>
+                <span class="name">{p.title(lang)}</span>
+                <span class="cat meta">{p.categories.map((c) => categoryLabel(c, lang, true)).join(' / ')}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
       <p class="empty meta" hidden>{s.noResults}</p>
     </div>
@@ -96,8 +76,7 @@ const keys = (p: (typeof projects)[number]) => (p.experiment ? 'experiments' : p
   .toolbar .bar { color: var(--line); }
 
   .grid-view { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); row-gap: var(--s5); }
-  .group + .group { margin-top: var(--s5); padding-top: var(--s3); border-top: 1px solid var(--line); }
-  .g-head { font-weight: 300; font-size: clamp(22px, 2.4vw, 32px); margin-bottom: var(--s4); }
+  .grid-view[hidden] { display: none; }
   .item[hidden] { display: none; }
 
   .names a { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s3); padding-block: 0.4vw; transition: color 0.3s ease; }
@@ -137,7 +116,6 @@ const keys = (p: (typeof projects)[number]) => (p.experiment ? 'experiments' : p
         el.hidden = !ok;
         if (ok && el.closest('[data-panel]')?.getAttribute('data-panel') === view) shown++;
       });
-      root.querySelectorAll<HTMLElement>('[data-group]').forEach((g) => (g.hidden = !g.querySelector('[data-categories]:not([hidden])')));
       panels.forEach((p) => (p.hidden = p.dataset.panel !== view));
       viewBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
       empty.hidden = shown > 0;

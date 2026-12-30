@@ -9,14 +9,18 @@ location_ar: "عنيزة"
 location_en: "Unaizah"
 categories:
   - decor
-scope_ar:
-scope_en:
+area_ar: "نحو 300 متر مربع"
+area_en: "Approx. 300 m²"
+scope_ar: "الفكرة والتصميم والتنفيذ"
+scope_en: "Concept, design and execution"
 materials_ar:          # optional
 materials_en:          # optional
 dimensions_ar:
 dimensions_en:
-summary_ar: "تنفيذ ديكورات مقهى «في» بعنيزة، حيث يلتقي الطابع الصناعي الحديث بروح المزرعة: بيت زجاجي بين النخيل، وبار من الخرسانة، وجلسات خارجية."
-summary_en: "Decor execution for Fay Cafe in Unaizah, where a modern industrial style meets the charm of the farm: a glasshouse set among the palms, a concrete bar and outdoor seating."
+summary_ar: "مقهى «في» هو أول مشاريعنا. كان الموقع مزرعة في عنيزة، فحافظنا على روحها: صممنا التجربة حول النخيل، ووضعنا في وسطها بيتاً زجاجياً، ومن حوله بار من الخرسانة وجلسات خارجية. كانت الفكرة أن نقدّم للناس تجربة مختلفة، ونعزّز السياحة الريفية في القصيم."
+summary_en: "Fay Cafe was our first project. The site was a farm in Unaizah, and we kept it that way: we designed the experience around the palms and placed a glasshouse at its centre, with a concrete bar and outdoor seating around it. The idea was to offer people a different kind of outing and to strengthen rural tourism in Qassim."
+meta_ar: "مقهى «في» هو أول مشاريعنا. كان الموقع مزرعة في عنيزة، فحافظنا على روحها: صممنا التجربة حول النخيل، ووضعنا في وسطها بيتاً زجاجياً."   # Google and link previews
+meta_en: "Fay Cafe was our first project. The site was a farm in Unaizah, and we kept it that way: we designed the experience around the palms."
 featured: false
 order: 2
 photo_credit:          # optional

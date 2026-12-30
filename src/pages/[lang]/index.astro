@@ -4,8 +4,9 @@
  * then the way on to Work, Team and Contact, what the Lab does, how it works and for whom.
  * No photos here; the words are in src/i18n.ts.
  */
+import { existsSync } from 'node:fs';
 import Base from '../../layouts/Base.astro';
-import { site, whatsapp } from '../../site.config';
+import { clients, site, whatsapp } from '../../site.config';
 import { languages, t, u, type Lang } from '../../i18n';
 
 export function getStaticPaths() {
@@ -27,6 +28,8 @@ const next = [
   { href: u(`${lang}/team/`), label: s.team },
   { href: u(`${lang}/contact/`), label: s.contact },
 ];
+const logoFile = (name: string) => ['svg', 'png'].map((ext) => `brand/clients/${name}.${ext}`).find((f) => existsSync(`public/${f}`));
+const clientList = clients.map((c) => ({ name: c[lang], href: u(`${lang}/work/${c.project}/`), logo: logoFile(c.logo) }));
 const arrow = lang === 'ar' ? '←' : '→';
 ---
 <Base lang={lang} current="home" description={copy.lead} business>
@@ -52,12 +55,19 @@ const arrow = lang === 'ar' ? '←' : '→';
           <li><span class="num meta" aria-hidden="true">{i + 1}</span><div><h3>{title}</h3><p>{text}</p></div></li>
         ))}
       </ol>
-      <p class="range meta">{s.range}</p>
     </section>
 
     <section class="block grid12">
       <h2 class="label meta">{s.clients}</h2>
-      <ul class="clients">{s.clientList.map((c) => <li>{c}</li>)}</ul>
+      <ul class="clients">
+        {clientList.map((c) => (
+          <li>
+            <a href={c.href}>
+              {c.logo ? <span class="logo" style={`--logo:url("${u(c.logo)}")`}><img src={u(c.logo)} alt={c.name} /></span> : c.name}
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
 
     <p class="start"><a href={whatsapp(s.startMsg)} target="_blank" rel="noopener">{s.start} <span aria-hidden="true">{arrow}</span></a></p>
@@ -87,7 +97,12 @@ const arrow = lang === 'ar' ? '←' : '→';
   .steps li { display: grid; grid-template-columns: 1.6em 1fr; align-items: baseline; font-size: clamp(20px, 1.8vw, 26px); font-weight: 300; }
   .steps h3 { font: inherit; }
   .steps p { margin-top: 6px; font-size: 16px; color: var(--grey); max-width: 34ch; }
-  .clients { display: flex; flex-wrap: wrap; gap: 10px var(--s4); font-size: clamp(20px, 1.8vw, 26px); font-weight: 300; }
+  .clients { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); font-size: clamp(20px, 1.8vw, 26px); font-weight: 300; }
+  .clients a { display: flex; align-items: center; min-height: 44px; transition: opacity 0.3s ease; }
+  .clients a:hover { opacity: 0.6; }
+  /* The logo file only gives the shape; the colour is always the site's off-white. */
+  .logo { display: block; background: var(--ink); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+  .logo img { height: 40px; width: auto; max-width: min(130px, 100%); object-fit: contain; opacity: 0; }
   .start { margin-top: var(--s5); text-align: center; }
   .start a { display: inline-block; border: 1px solid var(--ink); padding: 16px 32px; font-size: clamp(17px, 1.5vw, 20px); transition: background 0.3s ease, color 0.3s ease; }
   .start a:hover { background: var(--ink); color: var(--paper); }
@@ -97,6 +112,6 @@ const arrow = lang === 'ar' ? '←' : '→';
     .block { row-gap: var(--s3); }
     .block > h2, .block > :not(h2) { grid-column: 1 / -1; }
     .steps { grid-template-columns: 1fr; gap: var(--s3); }
-    .clients { gap: 6px var(--s3); }
+    .clients { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3) var(--s2); font-size: 17px; line-height: 1.35; }
   }
 </style>

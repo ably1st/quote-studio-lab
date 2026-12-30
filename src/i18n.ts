@@ -5,12 +5,16 @@ export const defaultLang: Lang = 'ar';
 
 export const dir = (lang: Lang) => (lang === 'ar' ? 'rtl' : 'ltr');
 
-/** The work categories. The key (left) is what you write in index.md. */
+/**
+ * The work categories, in the order the filters use. One with no projects stays hidden.
+ * The key (left) is what you write in index.md.
+ */
 export const categories = {
   decor: { ar: 'تنفيذ ديكورات', en: 'Decor & Interior Execution', short_en: 'Decor & Interior' },
-  art: { ar: 'أعمال فنية', en: 'Art Works', short_en: 'Art Works' },
+  furniture: { ar: 'الأثاث والمنتجات', en: 'Furniture & Products', short_en: 'Furniture & Products' },
   sculpture: { ar: 'مجسمات', en: 'Sculptures & Models', short_en: 'Sculptures & Models' },
   '3d-printing': { ar: 'طباعة ثلاثية الأبعاد', en: '3D Printing', short_en: '3D Printing' },
+  art: { ar: 'أعمال فنية', en: 'Art Works', short_en: 'Art Works' },
   drawings: { ar: 'مخططات ورسومات هندسية', en: 'Plans & Technical Drawings', short_en: 'Plans & Drawings' },
 } as const;
 export type Category = keyof typeof categories;
@@ -67,19 +71,19 @@ export const ui = {
       ['التصنيع', 'نصنع القطع ونختبرها.'],
       ['التركيب', 'نركّب في الموقع ونسلّم المشروع.'],
     ],
-    range: 'أغلب المساحات التجارية التي عملنا عليها بين 300 و800 متر مربع.',
     clients: 'من عملائنا',
-    clientList: ['نادي FRC الرياضي', 'باكيارد', 'أوت فريم', 'إيوا', 'مقهى في', 'شاي ساير'],
     start: 'ابدأ مشروعك',
     startMsg: 'مرحباً مختبر ستوديو اقتباس، أرغب في بدء مشروع معكم.',
     similar: 'ابدأ مشروعاً مشابهاً',
     similarMsg: (title: string) => `مرحباً مختبر ستوديو اقتباس، أرغب في بدء مشروع مشابه لمشروع «${title}».`,
-    experiments: 'تجارب المختبر',
+    ask: 'استفسر عن هذه القطعة',
+    askMsg: (title: string) => `مرحباً مختبر ستوديو اقتباس، أرغب في الاستفسار عن قطعة «${title}».`,
+    edition: 'الإصدار / التوفر',
     making: 'أثناء التصنيع',
     area: 'المساحة',
     duration: 'المدة',
     did: 'ما قمنا به',
-    workDesc: 'أعمال مختبر ستوديو اقتباس في عنيزة: ديكورات مقاهٍ ونادٍ رياضي، ومجسمات كبيرة، وطباعة ثلاثية الأبعاد، وتجارب فنية من المختبر.',
+    workDesc: 'أعمال مختبر ستوديو اقتباس في عنيزة: ديكورات مقاهٍ ونادٍ رياضي، ومجسمات كبيرة، وطباعة ثلاثية الأبعاد.',
     teamDesc: 'تعرّف على فريق مختبر ستوديو اقتباس في عنيزة: عبدالله الغاشم، فهد الغاشم، مياسم الفهيد، والماس الشويخ.',
     contactDesc: 'تواصل مع مختبر ستوديو اقتباس في عنيزة عبر واتساب أو البريد أو إنستغرام، أو أرسل لنا رسالة من الموقع.',
     portraitOf: (name: string) => `صورة شخصية: ${name}`,
@@ -99,7 +103,7 @@ export const ui = {
     },
     imageOf: (title: string, n: number) => `${title} — صورة ${n}`,
     description:
-      'مختبر ستوديو اقتباس — ذراع التصنيع والإنتاج في ستوديو اقتباس للفنون بعنيزة: تنفيذ ديكورات، أعمال فنية، مجسمات، وطباعة ثلاثية الأبعاد.',
+      'مختبر ستوديو اقتباس — ذراع التصنيع والإنتاج في ستوديو اقتباس للفنون بعنيزة: تنفيذ ديكورات، مجسمات، وطباعة ثلاثية الأبعاد.',
   },
   en: {
     work: 'Work',
@@ -148,19 +152,19 @@ export const ui = {
       ['Fabrication', 'We build and test the pieces.'],
       ['Installation', 'We install on site and hand over.'],
     ],
-    range: 'Most of our commercial spaces range from 300 to 800 m².',
     clients: 'Selected clients',
-    clientList: ['FRC', 'Backyard Cafe', 'OUTFRAME', 'Eywa', 'Fay Cafe', 'Sayir Tea'],
     start: 'Start your project',
     startMsg: "Hello Quote Studio Lab, I'd like to start a project with you.",
     similar: 'Start a similar project',
     similarMsg: (title: string) => `Hello Quote Studio Lab, I'd like to start a project similar to "${title}".`,
-    experiments: 'Lab Experiments',
+    ask: 'Ask about this piece',
+    askMsg: (title: string) => `Hello Quote Studio Lab, I'd like to ask about "${title}".`,
+    edition: 'Edition / Availability',
     making: 'In the making',
     area: 'Area',
     duration: 'Duration',
     did: 'What we did',
-    workDesc: 'Work by Quote Studio Lab in Unaizah: cafe and gym interiors, large sculptures, 3D printing and art experiments from the Lab.',
+    workDesc: 'Work by Quote Studio Lab in Unaizah: cafe and gym interiors, large sculptures and 3D printing.',
     teamDesc: 'Meet the Quote Studio Lab team in Unaizah: Abdullah Alghashim, Fahad Alghashim, Mayasem Alfehaid and Almas Al Shuwaikh.',
     contactDesc: 'Contact Quote Studio Lab in Unaizah by WhatsApp, email or Instagram, or send us a message from the site.',
     portraitOf: (name: string) => `Portrait of ${name}`,
@@ -180,7 +184,7 @@ export const ui = {
     },
     imageOf: (title: string, n: number) => `${title} — image ${n}`,
     description:
-      'Quote Studio Lab — the fabrication and production branch of Quote Studio for Arts in Unaizah, Saudi Arabia: decor & interior execution, art works, sculptures & models, and 3D printing.',
+      'Quote Studio Lab — the fabrication and production branch of Quote Studio for Arts in Unaizah, Saudi Arabia: decor & interior execution, sculptures & models, and 3D printing.',
   },
 } as const;
 

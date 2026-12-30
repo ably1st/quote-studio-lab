@@ -57,12 +57,17 @@ The categories (use the word on the left in `index.md`):
 | In index.md   | Arabic               | English                    |
 |---------------|----------------------|----------------------------|
 | `decor`       | تنفيذ ديكورات         | Decor & Interior Execution |
+| `furniture`   | الأثاث والمنتجات      | Furniture & Products       |
 | `art`         | أعمال فنية            | Art Works                  |
 | `sculpture`   | مجسمات               | Sculptures & Models        |
 | `3d-printing` | طباعة ثلاثية الأبعاد  | 3D Printing                |
 | `drawings`    | مخططات ورسومات هندسية | Plans & Technical Drawings |
 
 A project can have more than one category.
+
+**Furniture & Products** is for pieces the Lab designs (chairs, lamps…). Write `furniture` as the **first** category: the page then shows only Year, Materials, Dimensions and Edition / Availability, and its button is "Ask about this piece".
+
+**Client logos** on the home page: put the files in `public/brand/clients/` (see the README there).
 
 ---
 
@@ -142,7 +147,8 @@ All of these are one line in the project's `index.md`:
 | Put it **first** in the lists | `order: 1` (then `order: 2` for the next, etc.) |
 | Let the site sort it by year (newest first) | leave `order:` empty |
 
-- The Work page opens on the photo grid; Index shows names only. Projects marked `experiment: true` come last, under "Lab Experiments". A category with no projects is hidden until it has one. (`featured:` is not used.)
+- The Work page opens on the photo grid; Index shows names only. A category with no projects is hidden until it has one. (`featured:` is not used.)
+- **Take a project off the site but keep its files:** move its folder to `archive/projects/`, and add redirects for its old address in `public/_redirects`.
 - **Delete a project completely:** delete its folder.
 
 ---
@@ -290,7 +296,7 @@ year: 2025                           # required — 4 digits (or TODO)
 location_ar: "عنيزة"                  # optional
 location_en: "Unaizah"               # optional
 
-categories:                          # required — one or more of: decor, art, sculpture, 3d-printing, drawings
+categories:                          # required — one or more of: decor, furniture, art, sculpture, 3d-printing, drawings
   - decor
 
 area_ar:                             # optional — e.g. "نحو 800 متر مربع"
@@ -307,16 +313,19 @@ materials_ar: "خشب، معدن"            # optional
 materials_en: "Wood, metal"          # optional
 dimensions_ar: "3.2 × 1.8 م"           # optional
 dimensions_en: "3.2 × 1.8 m"
+edition_ar:                          # optional — furniture only: edition or availability
+edition_en:
 
 summary_ar: "وصف قصير من جملتين إلى أربع جمل."
 summary_en: "A short description of 2–4 sentences."
+meta_ar:                             # optional — text for Google (about 160 characters); empty = start of the summary
+meta_en:
 
 featured: false                      # not used
 order:                               # optional number — 1 shows first
 photo_credit:                        # optional
 draft: false                         # true = hidden from the live site
 
-experiment: false                    # true = under "Lab Experiments" on the Work page
 making:                              # optional — workshop photos, grouped under "In the making"
   # - "05"
 alt:                                 # optional — what each photo shows

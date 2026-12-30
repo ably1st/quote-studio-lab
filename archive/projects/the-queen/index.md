@@ -18,7 +18,6 @@ summary_ar: "عمل نحتي يدمج منطق الشطرنج بتعقيد ال�
 summary_en: "A sculptural work merging the structural logic of chess with the complexity of the human mind. Hand-crafted from foam and sealed with a high-gloss epoxy coating, it uses the chessboard pattern to symbolise the internal strategies of identity and thought."
 featured: false
 order: 9
-experiment: true         # shown under "Lab Experiments"
 photo_credit:
 draft: false
 pairs:                 # photos shown side by side

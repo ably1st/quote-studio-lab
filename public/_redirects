@@ -6,3 +6,13 @@
 /ar/about/ /ar/ 301
 /en/about /en/ 301
 /en/about/ /en/ 301
+
+# Projects taken off the site.
+/en/work/the-queen /en/work/ 301
+/en/work/the-queen/ /en/work/ 301
+/ar/work/the-queen /ar/work/ 301
+/ar/work/the-queen/ /ar/work/ 301
+/en/work/melting-camel /en/work/ 301
+/en/work/melting-camel/ /en/work/ 301
+/ar/work/melting-camel /ar/work/ 301
+/ar/work/melting-camel/ /ar/work/ 301

@@ -25,9 +25,19 @@ const summary = pick(d, 'summary', lang);
 const { Content } = await render(project.entry);
 const hasBody = Boolean(project.entry.body?.trim());
 
-const meta = [
+// A project whose first category is "furniture" is a piece the Lab designs, not a client job.
+const isPiece = project.categories[0] === 'furniture';
+const cta = isPiece ? { label: s.ask, msg: s.askMsg(title) } : { label: s.similar, msg: s.similarMsg(title) };
+const year = typeof d.year === 'number' ? String(d.year) : undefined;
+const meta = (isPiece ? [
+  [s.year, year],
+  [s.materials, pick(d, 'materials', lang)],
+  [s.dimensions, pick(d, 'dimensions', lang)],
+  [s.edition, pick(d, 'edition', lang)],
+  [s.photo, d.photo_credit],
+] : [
   [s.client, pick(d, 'client', lang)],
-  [s.year, typeof d.year === 'number' ? String(d.year) : undefined],
+  [s.year, year],
   [s.location, pick(d, 'location', lang)],
   [s.area, pick(d, 'area', lang)],
   [s.duration, pick(d, 'duration', lang)],
@@ -37,7 +47,7 @@ const meta = [
   [s.materials, pick(d, 'materials', lang)],
   [s.dimensions, pick(d, 'dimensions', lang)],
   [s.photo, d.photo_credit],
-].filter(([, v]) => v) as [string, string][];
+]).filter(([, v]) => v) as [string, string][];
 
 // Build the image sequence: full-width singles, or side-by-side pairs.
 const byName = new Map(project.gallery.map((g) => [g.name, g]));
@@ -59,7 +69,7 @@ const sections = [{ blocks }, { blocks: makingBlocks, heading: s.making }].filte
 const nextTitle = next.title(lang);
 const arrow = lang === 'ar' ? '←' : '→';
 ---
-<Base lang={lang} current="work" title={title} description={summary} image={project.share} ogType="article">
+<Base lang={lang} current="work" title={title} description={pick(d, 'meta', lang) ?? summary} image={project.share} ogType="article">
   <article class="project wrap">
     <header class="p-head">
       <h1 class="title-xl">{title}</h1>
@@ -102,7 +112,7 @@ const arrow = lang === 'ar' ? '←' : '→';
       </section>
     ))}
 
-    <p class="cta"><a href={whatsapp(s.similarMsg(title))} target="_blank" rel="noopener">{s.similar} <span aria-hidden="true">{arrow}</span></a></p>
+    <p class="cta"><a href={whatsapp(cta.msg)} target="_blank" rel="noopener">{cta.label} <span aria-hidden="true">{arrow}</span></a></p>
 
     <nav class="p-nav label" aria-label={s.nextProject}>
       <hr class="rule" />

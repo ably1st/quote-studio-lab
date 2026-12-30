@@ -62,7 +62,6 @@ export type Project = {
   cover: ImageMetadata;
   share: ImageMetadata;
   gallery: Photo[];
-  experiment: boolean;
   /** What a photo shows, in one language (falls back to the title). */
   alt: (name: string, lang: Lang) => string;
 };
@@ -80,7 +79,6 @@ export async function getProjects(): Promise<Project[]> {
       cover,
       share,
       gallery,
-      experiment: entry.data.experiment,
       alt: (name: string, lang: Lang) => {
         const title = pick(entry.data, 'title', lang, true)!;
         const n = gallery.findIndex((g) => g.name === name);
@@ -89,9 +87,8 @@ export async function getProjects(): Promise<Project[]> {
     };
   });
   const yearNum = (y: number | 'TODO') => (typeof y === 'number' ? y : 0);
-  // Sort: lab experiments last; then manual "order" first (smallest first), then newest year, then title.
+  // Sort: manual "order" first (smallest first), then newest year, then title.
   return list.sort((a, b) => {
-    if (a.experiment !== b.experiment) return a.experiment ? 1 : -1;
     const oa = a.data.order ?? Infinity;
     const ob = b.data.order ?? Infinity;
     if (oa !== ob) return oa - ob;

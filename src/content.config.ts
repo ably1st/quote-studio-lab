@@ -47,14 +47,18 @@ const projects = defineCollection({
       materials_en: optionalText,
       dimensions_ar: optionalText,
       dimensions_en: optionalText,
+      /** Furniture & Products: edition or availability */
+      edition_ar: optionalText,
+      edition_en: optionalText,
       summary_ar: optionalText,
       summary_en: optionalText,
+      /** Optional: text for Google and link previews (about 160 characters); empty = start of the summary */
+      meta_ar: optionalText,
+      meta_en: optionalText,
       featured: z.boolean().nullable().optional().transform((v) => v ?? false),
       order: z.number().optional().nullable(),
       photo_credit: optionalText,
       draft: z.boolean().nullable().optional().transform((v) => v ?? false),
-      /** true = listed under "Lab Experiments" at the end of the Work page */
-      experiment: z.boolean().nullable().optional().transform((v) => v ?? false),
       /** Optional: which part of the cover the Work grid keeps, e.g. "50% 20%" (across, down) */
       focus: optionalText,
       /** Optional: workshop photos, grouped under "In the making" */

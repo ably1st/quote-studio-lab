@@ -18,6 +18,7 @@ location_en: "Unaizah"               # optional
 
 categories:                          # required — one or more of:
   - decor                            #   decor        = تنفيذ ديكورات  / Decor & Interior Execution
+                                     #   furniture    = الأثاث والمنتجات / Furniture & Products (pieces the Lab designs)
                                      #   art          = أعمال فنية     / Art Works
                                      #   sculpture    = مجسمات         / Sculptures & Models
                                      #   3d-printing  = طباعة ثلاثية الأبعاد / 3D Printing
@@ -37,16 +38,19 @@ materials_ar: "خشب، معدن"            # optional
 materials_en: "Wood, metal"          # optional
 dimensions_ar: "3.2 × 1.8 م"           # optional
 dimensions_en: "3.2 × 1.8 m"
+edition_ar:                          # optional — furniture only: edition or availability
+edition_en:
 
 summary_ar: "وصف قصير من جملتين إلى أربع جمل."
 summary_en: "A short description of 2–4 sentences."
+meta_ar:                             # optional — text for Google (about 160 characters); empty = start of the summary
+meta_en:
 
 featured: false                      # not used
 order:                               # optional number — 1 shows first; empty = sorted by year
 photo_credit:                        # optional, e.g. "Photo: Name"
 draft: false                         # true = hidden from the live site
 
-experiment: false                    # true = under "Lab Experiments" on the Work page
 making:                              # optional — workshop photos, grouped under "In the making"
   # - "05"
 alt:                                 # optional — what each photo shows

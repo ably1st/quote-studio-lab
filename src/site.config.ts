@@ -31,6 +31,19 @@ export const site = {
   },
 };
 
+/**
+ * Clients on the home page. Logo: public/brand/clients/<logo>.svg (or .png);
+ * without a file the name is shown. `project` is the project folder it links to.
+ */
+export const clients = [
+  { logo: 'frc', ar: 'نادي FRC الرياضي', en: 'FRC', project: 'frc-club' },
+  { logo: 'backyard', ar: 'باكيارد', en: 'Backyard Cafe', project: 'backyard-cafe' },
+  { logo: 'outframe', ar: 'أوت فريم', en: 'OUTFRAME', project: 'umbrella-sculpture' },
+  { logo: 'eywa', ar: 'إيوا', en: 'Eywa', project: 'giant-eyeglasses' },
+  { logo: 'fay', ar: 'مقهى في', en: 'Fay Cafe', project: 'cafe-fi' },
+  { logo: 'sayir', ar: 'شاي ساير', en: 'Sayir Tea', project: 'shahi-sayer' },
+];
+
 /** WhatsApp link that opens with a message already written. */
 export const whatsapp = (text: string) => `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(text)}`;
 
