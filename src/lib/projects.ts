@@ -87,5 +87,3 @@ export async function getProjects(): Promise<Project[]> {
     return a.title('en').localeCompare(b.title('en'));
   });
 }
-
-export const yearLabel = (y: number | 'TODO') => (typeof y === 'number' ? String(y) : '—');

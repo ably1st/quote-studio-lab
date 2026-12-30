@@ -1,2 +1,8 @@
 # "/" always opens the English site.
 / /en/ 302
+
+# The About page is now the home page.
+/ar/about /ar/ 301
+/ar/about/ /ar/ 301
+/en/about /en/ 301
+/en/about/ /en/ 301

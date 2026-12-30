@@ -5,12 +5,13 @@ export const defaultLang: Lang = 'ar';
 
 export const dir = (lang: Lang) => (lang === 'ar' ? 'rtl' : 'ltr');
 
-/** The four work categories. The key (left) is what you write in index.md. */
+/** The work categories. The key (left) is what you write in index.md. */
 export const categories = {
   decor: { ar: 'تنفيذ ديكورات', en: 'Decor & Interior Execution', short_en: 'Decor & Interior' },
   art: { ar: 'أعمال فنية', en: 'Art Works', short_en: 'Art Works' },
   sculpture: { ar: 'مجسمات', en: 'Sculptures & Models', short_en: 'Sculptures & Models' },
   '3d-printing': { ar: 'طباعة ثلاثية الأبعاد', en: '3D Printing', short_en: '3D Printing' },
+  drawings: { ar: 'مخططات ورسومات هندسية', en: 'Plans & Technical Drawings', short_en: 'Plans & Drawings' },
 } as const;
 export type Category = keyof typeof categories;
 export const categoryKeys = Object.keys(categories) as Category[];
@@ -56,6 +57,7 @@ export const ui = {
     studio: 'الاستوديو',
     openMap: 'فتح الخريطة',
     visitStudio: 'زيارة ستوديو اقتباس للفنون',
+    explore: 'تصفّح الموقع',
     capabilities: 'القدرات',
     cta: 'عندك مشروع؟',
     form: {
@@ -113,6 +115,7 @@ export const ui = {
     studio: 'Studio',
     openMap: 'Open map',
     visitStudio: 'Visit Quote Studio for Arts',
+    explore: 'Explore the site',
     capabilities: 'Capabilities',
     cta: 'Have a project in mind?',
     form: {

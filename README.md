@@ -52,7 +52,7 @@ src/content/projects/
 - The **folder name** becomes the web address: `backyard-cafe` → `/ar/work/backyard-cafe/`
 - Use lowercase English letters, numbers and dashes only (`al-noor-cafe`, not `Al Noor Café`).
 
-The four categories (use the word on the left in `index.md`):
+The categories (use the word on the left in `index.md`):
 
 | In index.md   | Arabic               | English                    |
 |---------------|----------------------|----------------------------|
@@ -60,6 +60,7 @@ The four categories (use the word on the left in `index.md`):
 | `art`         | أعمال فنية            | Art Works                  |
 | `sculpture`   | مجسمات               | Sculptures & Models        |
 | `3d-printing` | طباعة ثلاثية الأبعاد  | 3D Printing                |
+| `drawings`    | مخططات ورسومات هندسية | Plans & Technical Drawings |
 
 A project can have more than one category.
 
@@ -139,7 +140,7 @@ All of these are one line in the project's `index.md`:
 | Put it **first** in the lists | `order: 1` (then `order: 2` for the next, etc.) |
 | Let the site sort it by year (newest first) | leave `order:` empty |
 
-- The home page lists the names of **all** visible projects, in this order. Photos appear only inside each project and on the Work page. (`featured:` is not used.)
+- The Work page lists the names of **all** visible projects, in this order. The photos appear inside each project, and in the Work page's Grid view. (`featured:` is not used.)
 - **Delete a project completely:** delete its folder.
 
 ---
@@ -148,7 +149,7 @@ All of these are one line in the project's `index.md`:
 
 - **Email, WhatsApp, Instagram, map link, main-studio link:** edit `src/site.config.ts`.
   Every line marked `TODO` is a placeholder waiting for real information.
-- **About page text:** `src/pages/[lang]/about.astro`, the two text blocks near the top (Arabic and English).
+- **Home page (About the Lab) text:** `src/pages/[lang]/index.astro`, the two text blocks near the top (Arabic and English).
 - **Menu words and labels** (e.g. "Selected Work"): `src/i18n.ts`.
   Items still marked `TODO` are hidden on the site until you fill them in.
 
@@ -222,7 +223,7 @@ When a deploy fails, **the live site stays as it was**. Nothing breaks for visit
 
 | Message contains | Meaning | Fix |
 |---|---|---|
-| `projects → my-project data does not match` | A field in that project's `index.md` is wrong | The lines below it name the field, e.g. `categories.0: each category must be one of: decor, art, sculpture, 3d-printing` |
+| `projects → my-project data does not match` | A field in that project's `index.md` is wrong | The lines below it name the field, e.g. `categories.0: each category must be one of: decor, art, sculpture, 3d-printing, drawings` |
 | `has no cover photo` | The folder has no `cover.jpg` | Upload a photo named `cover.jpg` |
 | `year must be a 4-digit year` | e.g. `year: 25` | Write `year: 2025` |
 | `Expected type "array"` | A list was written as one line | Lists need a dash on a new line: `categories:` then `  - decor` |
@@ -287,7 +288,7 @@ year: 2025                           # required — 4 digits (or TODO)
 location_ar: "عنيزة"                  # optional
 location_en: "Unaizah"               # optional
 
-categories:                          # required — one or more of: decor, art, sculpture, 3d-printing
+categories:                          # required — one or more of: decor, art, sculpture, 3d-printing, drawings
   - decor
 
 scope_ar: "تصميم + تصنيع + تركيب"     # optional

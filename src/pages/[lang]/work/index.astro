@@ -1,8 +1,7 @@
 ---
-import { getImage } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import ProjectCard from '../../../components/ProjectCard.astro';
-import { getProjects, pick, yearLabel } from '../../../lib/projects';
+import { getProjects } from '../../../lib/projects';
 import { languages, t, u, categoryKeys, categoryLabel, type Lang } from '../../../i18n';
 
 export function getStaticPaths() {
@@ -12,17 +11,6 @@ const lang = Astro.params.lang as Lang;
 const s = t(lang);
 const projects = await getProjects();
 
-// Year index: newest first, "TODO" years at the end.
-const groups = new Map<string, typeof projects>();
-for (const p of projects) {
-  const y = yearLabel(p.data.year);
-  if (!groups.has(y)) groups.set(y, []);
-  groups.get(y)!.push(p);
-}
-const years = [...groups.keys()].sort((a, b) => (Number(b) || 0) - (Number(a) || 0));
-const thumbs = Object.fromEntries(
-  await Promise.all(projects.map(async (p) => [p.slug, (await getImage({ src: p.cover, width: 480, format: 'webp', quality: 70 })).src])),
-);
 const counts = Object.fromEntries(categoryKeys.map((c) => [c, projects.filter((p) => p.categories.includes(c)).length]));
 ---
 <Base lang={lang} current="work" title={s.work} image={projects[0]?.cover}>
@@ -39,37 +27,31 @@ const counts = Object.fromEntries(categoryKeys.map((c) => [c, projects.filter((p
 
     <div class="content">
       <div class="toolbar label" role="group" aria-label={s.view}>
-        <button type="button" data-view="grid" aria-pressed="true">{s.grid}</button>
+        <button type="button" data-view="index" aria-pressed="true">{s.index}</button>
         <span class="bar" aria-hidden="true">|</span>
-        <button type="button" data-view="index" aria-pressed="false">{s.index}</button>
+        <button type="button" data-view="grid" aria-pressed="false">{s.grid}</button>
       </div>
 
-      <section class="grid-view" data-panel="grid" aria-label={s.grid}>
+      <!-- Names first: photos appear in the grid view or inside a project. -->
+      <section data-panel="index" aria-label={s.index}>
+        <ul class="names" role="list">
+          {projects.map((p) => (
+            <li data-categories={p.categories.join(' ')}>
+              <a href={u(`${lang}/work/${p.slug}/`)}>
+                <span class="name">{p.title(lang)}</span>
+                <span class="cat meta">{p.categories.map((c) => categoryLabel(c, lang, true)).join(' / ')}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="grid-view" data-panel="grid" aria-label={s.grid} hidden>
         {projects.map((p) => (
           <div class="item" data-categories={p.categories.join(' ')}>
             <ProjectCard project={p} lang={lang} ratio="4/3" sizes="(max-width: 760px) 100vw, 40vw" headingLevel="h2" />
           </div>
         ))}
-      </section>
-
-      <section class="index-view" data-panel="index" aria-label={s.index} hidden>
-        {years.map((y) => (
-          <div class="year-group" data-year-group>
-            <h2 class="year label">{y}</h2>
-            <ul role="list">
-              {groups.get(y)!.map((p) => (
-                <li class="row" data-categories={p.categories.join(' ')}>
-                  <a href={u(`${lang}/work/${p.slug}/`)} data-thumb={thumbs[p.slug]}>
-                    <span class="r-title">{p.title(lang)}</span>
-                    <span class="r-cat meta">{p.categories.map((c) => categoryLabel(c, lang, true)).join(' / ')}</span>
-                    <span class="r-loc meta">{pick(p.data, 'location', lang) ?? '—'}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        <img class="peek" alt="" aria-hidden="true" width="240" height="180" decoding="async" hidden />
       </section>
       <p class="empty meta" hidden>{s.noResults}</p>
     </div>
@@ -94,17 +76,12 @@ const counts = Object.fromEntries(categoryKeys.map((c) => [c, projects.filter((p
   .grid-view { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); row-gap: var(--s5); }
   .item[hidden] { display: none; }
 
-  .year-group { margin-bottom: var(--s4); }
-  .year-group[hidden] { display: none; }
-  .year { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-  .row a { display: grid; grid-template-columns: 5fr 3fr 2fr; gap: var(--gap); padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .row[hidden] { display: none; }
-  .row a:hover .r-title { color: var(--grey); }
-  .r-title { font-size: 17px; }
-  .r-cat, .r-loc { font-size: 14px; }
-  .peek { position: fixed; pointer-events: none; z-index: 20; width: 240px; height: 180px; object-fit: cover; opacity: 0; transition: opacity 0.25s ease; background: var(--tone); top: 0; left: 0; }
-  .peek.on { opacity: 1; }
-  @media (hover: none), (max-width: 900px) { .peek { display: none; } }
+  .names a { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s3); padding-block: 0.4vw; transition: color 0.3s ease; }
+  .name { font-weight: 300; font-size: clamp(28px, 3.3vw, 50px); line-height: 1.2; }
+  html[lang='ar'] .name { line-height: 1.4; }
+  .cat { font-size: 14px; }
+  .names a:hover { color: var(--ink); }
+  @media (hover: hover) { .names:has(a:hover) a:not(:hover) { color: var(--grey); } }
 
   @media (max-width: 760px) {
     .work { grid-template-columns: minmax(0, 1fr); padding-top: var(--s2); }
@@ -112,8 +89,7 @@ const counts = Object.fromEntries(categoryKeys.map((c) => [c, projects.filter((p
     .cats { position: static; display: flex; gap: var(--s3); overflow-x: auto; white-space: nowrap; padding: 12px 0; scrollbar-width: none; }
     .cats::-webkit-scrollbar { display: none; }
     .grid-view { grid-template-columns: 1fr; row-gap: var(--s4); }
-    .row a { grid-template-columns: 1fr; gap: 2px; }
-    .r-loc { display: none; }
+    .names a { display: grid; padding-block: 11px; }
   }
 </style>
 
@@ -126,7 +102,7 @@ const counts = Object.fromEntries(categoryKeys.map((c) => [c, projects.filter((p
     const empty = root.querySelector<HTMLElement>('.empty')!;
     const params = new URLSearchParams(location.search);
     let cat = params.get('category') || 'all';
-    let view = params.get('view') === 'index' ? 'index' : 'grid';
+    let view = params.get('view') === 'grid' ? 'grid' : 'index';
 
     const apply = (push = false) => {
       if (!links.some((l) => l.dataset.filter === cat)) cat = 'all';
@@ -137,36 +113,19 @@ const counts = Object.fromEntries(categoryKeys.map((c) => [c, projects.filter((p
         el.hidden = !ok;
         if (ok && el.closest('[data-panel]')?.getAttribute('data-panel') === view) shown++;
       });
-      root.querySelectorAll<HTMLElement>('[data-year-group]').forEach((g) => {
-        g.hidden = !g.querySelector('.row:not([hidden])');
-      });
       panels.forEach((p) => (p.hidden = p.dataset.panel !== view));
       viewBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
       empty.hidden = shown > 0;
       if (push) {
         const q = new URLSearchParams();
         if (cat !== 'all') q.set('category', cat);
-        if (view !== 'grid') q.set('view', view);
+        if (view !== 'index') q.set('view', view);
         const qs = q.toString();
         history.replaceState(null, '', location.pathname + (qs ? `?${qs}` : ''));
       }
     };
     links.forEach((l) => l.addEventListener('click', (e) => { e.preventDefault(); cat = l.dataset.filter || 'all'; apply(true); }));
-    viewBtns.forEach((b) => b.addEventListener('click', () => { view = b.dataset.view || 'grid'; apply(true); }));
+    viewBtns.forEach((b) => b.addEventListener('click', () => { view = b.dataset.view || 'index'; apply(true); }));
     apply();
-
-    // Small preview image next to the cursor in the index view (desktop only).
-    const peek = root.querySelector<HTMLImageElement>('.peek');
-    if (peek && matchMedia('(hover: hover) and (min-width: 901px)').matches) {
-      root.querySelectorAll<HTMLAnchorElement>('[data-thumb]').forEach((a) => {
-        a.addEventListener('mouseenter', () => { peek.src = a.dataset.thumb || ''; peek.hidden = false; peek.classList.add('on'); });
-        a.addEventListener('mouseleave', () => peek.classList.remove('on'));
-        a.addEventListener('mousemove', (e) => {
-          const rtl = document.dir === 'rtl';
-          const x = rtl ? e.clientX - 264 : e.clientX + 24;
-          peek.style.transform = `translate(${x}px, ${e.clientY - 90}px)`;
-        });
-      });
-    }
   }
 </script>

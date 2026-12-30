@@ -1,49 +1,73 @@
 ---
 /**
- * Home: every project name, set large. No photos here on purpose:
- * they appear only after opening a project.
+ * Home = "About the Lab": the logo large in the centre, the studio text under it,
+ * then what the Lab does and the way on to Work, Team and Contact.
+ * Project photos are not shown here; they appear inside each project.
  */
 import Base from '../../layouts/Base.astro';
 import { site } from '../../site.config';
 import { getProjects } from '../../lib/projects';
-import { languages, t, u, categoryLabel, type Lang } from '../../i18n';
+import { languages, t, u, type Lang } from '../../i18n';
 
 export function getStaticPaths() {
   return languages.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Lang;
 const s = t(lang);
-const projects = await getProjects();
+const [firstProject] = await getProjects(); // its cover is the share preview (WhatsApp, X…)
+
+const copy = {
+  ar: {
+    lead: 'مختبر ستوديو اقتباس مختبر للتصميم والتصنيع في عنيزة. نطوّر الأفكار ونختبر المواد وننفّذ المساحات الداخلية والمجسمات ونماذج العرض والقطع المطبوعة ثلاثياً للعلامات التجارية والمساحات.',
+    caps: ['التصنيع', 'أعمال الخشب', 'أعمال المعادن', 'الطباعة ثلاثية الأبعاد', 'التركيب في الموقع'],
+  },
+  en: {
+    lead: 'Quote Studio Lab is a design and fabrication lab in Unaizah, Saudi Arabia. We develop ideas, test materials and build interiors, sculptures, display models and 3D-printed pieces for brands and spaces.',
+    caps: ['Fabrication', 'Woodwork', 'Metalwork', '3D printing', 'On-site installation'],
+  },
+}[lang];
+const next = [
+  { href: u(`${lang}/work/`), label: s.work },
+  { href: u(`${lang}/team/`), label: s.team },
+  { href: u(`${lang}/contact/`), label: s.contact },
+];
+const arrow = lang === 'ar' ? '←' : '→';
 ---
-<Base lang={lang} current="home" image={projects[0]?.cover}>
-  <section class="home wrap" data-home>
-    <h1 class="visually-hidden">{site.name[lang]}</h1>
-    <ul class="names" role="list" aria-label={s.work}>
-      {projects.map((p) => (
-        <li>
-          <a href={u(`${lang}/work/${p.slug}/`)}>
-            <span class="name">{p.title(lang)}</span>
-            <span class="cat meta">{categoryLabel(p.categories[0], lang, true)}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+<Base lang={lang} current="home" description={copy.lead} image={firstProject?.cover}>
+  <section class="intro wrap">
+    <h1><img src={u(site.logo.footer)} alt={site.name[lang]} width="752" height="1286" fetchpriority="high" /></h1>
+    <p class="lead">{copy.lead}</p>
   </section>
+
+  <div class="more wrap grid12">
+    <nav class="next" aria-label={s.explore}>
+      <ul>{next.map((n) => <li><a href={n.href}>{n.label} <span aria-hidden="true">{arrow}</span></a></li>)}</ul>
+    </nav>
+    <section class="caps">
+      <h2 class="label meta">{s.capabilities}</h2>
+      <ul>{copy.caps.map((c) => <li>{c}</li>)}</ul>
+    </section>
+  </div>
 </Base>
 
 <style>
-  .home { padding-top: var(--s4); }
-  .names a { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s3); padding-block: 0.5vw; transition: color 0.3s ease; }
-  .name { font-weight: 300; font-size: clamp(28px, 3.5vw, 54px); line-height: 1.2; }
-  html[lang='ar'] .name { line-height: 1.4; }
-  .cat { font-size: 14px; }
-  .names a:hover { color: var(--ink); }
-  @media (hover: hover) {
-    .names:has(a:hover) a:not(:hover) { color: var(--grey); }
+  /* The logo is already large on this page, so the small one in the header steps aside. */
+  :global(.site-header:has(+ main .intro) .brand) { visibility: hidden; }
+
+  .intro { min-height: calc(100svh - var(--header-h)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s4); padding-bottom: var(--s4); }
+  .intro img { height: clamp(240px, 50svh, 560px); width: auto; }
+  .lead { max-width: 58ch; text-align: center; text-wrap: balance; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.6; font-weight: 300; }
+  html[lang='ar'] .lead { line-height: 1.9; }
+
+  .more { margin-top: var(--s4); row-gap: var(--s5); }
+  .next { grid-column: 1 / span 7; }
+  .next a { display: inline-block; padding-block: 6px; font-weight: 300; font-size: clamp(30px, 4.2vw, 60px); line-height: 1.25; transition: color 0.3s ease; }
+  .caps { grid-column: 9 / span 4; }
+  .caps h2 { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .caps li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  @media (max-width: 760px) {
+    .intro { gap: var(--s3); }
+    .intro img { height: clamp(200px, 40svh, 380px); }
+    .next, .caps { grid-column: 1 / -1; }
   }
-  @media (hover: none), (max-width: 900px) {
-    .home { padding-top: var(--s3); }
-    .names a { display: grid; gap: 0; padding-block: 11px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .names a { transition: none; } }
 </style>

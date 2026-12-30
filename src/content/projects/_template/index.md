@@ -21,6 +21,7 @@ categories:                          # required — one or more of:
                                      #   art          = أعمال فنية     / Art Works
                                      #   sculpture    = مجسمات         / Sculptures & Models
                                      #   3d-printing  = طباعة ثلاثية الأبعاد / 3D Printing
+                                     #   drawings     = مخططات ورسومات هندسية / Plans & Technical Drawings
 
 scope_ar: "تصميم + تصنيع + تركيب"     # optional
 scope_en: "Design + fabrication + installation"
