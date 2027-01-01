@@ -18,8 +18,11 @@ export const site = {
     favicon: 'brand/favicon.svg',
   },
 
-  /** Link to the main Quote Studio for Arts website. TODO: real URL. */
-  mainStudioUrl: 'https://example.com/', // TODO
+  /** Link to the main Quote Studio for Arts website. */
+  mainStudioUrl: 'https://quotestudio.sa/',
+
+  /** "Join us" application form. If it changes, change it in public/_redirects (/join) too. */
+  joinUrl: 'https://forms.gle/1F74FoEpzZkPdya97',
 
   contact: {
     email: 'info@quotestudiolab.com',

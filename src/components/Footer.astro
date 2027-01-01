@@ -12,9 +12,10 @@ const year = new Date().getFullYear();
   <div class="row">
     <div class="id">
       <Logo lang={lang} size="footer" />
-      <p class="label meta">{s.entity}</p>
+      <p class="label meta"><a href={site.mainStudioUrl} rel="noopener" target="_blank">{s.entity}</a></p>
     </div>
     <ul class="social label">
+      <li><a href={site.joinUrl} rel="noopener" target="_blank">{s.join}</a></li>
       {isSet(site.contact.instagram) && <li><a href={`https://instagram.com/${site.contact.instagram}`} rel="me noopener" target="_blank">{s.instagram}</a></li>}
       {isSet(site.contact.whatsapp) && <li><a href={`https://wa.me/${site.contact.whatsapp}`} rel="noopener" target="_blank">{s.whatsapp}</a></li>}
       {isSet(site.contact.email) && <li><a class="mail" href={`mailto:${site.contact.email}`} aria-label={`${s.email}: ${site.contact.email}`} dir="ltr">{site.contact.email}</a></li>}
