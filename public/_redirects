@@ -18,9 +18,9 @@
 /ar/work/melting-camel/ /ar/work/ 301
 
 # "Join us" application form (same link as joinUrl in src/site.config.ts).
-/join https://forms.gle/1F74FoEpzZkPdya97 302
-/join/ https://forms.gle/1F74FoEpzZkPdya97 302
-/ar/join https://forms.gle/1F74FoEpzZkPdya97 302
-/ar/join/ https://forms.gle/1F74FoEpzZkPdya97 302
-/en/join https://forms.gle/1F74FoEpzZkPdya97 302
-/en/join/ https://forms.gle/1F74FoEpzZkPdya97 302
+/join https://quotestudio.sa/join/?from=lab 302
+/join/ https://quotestudio.sa/join/?from=lab 302
+/ar/join https://quotestudio.sa/join/?from=lab 302
+/ar/join/ https://quotestudio.sa/join/?from=lab 302
+/en/join https://quotestudio.sa/join/?from=lab 302
+/en/join/ https://quotestudio.sa/join/?from=lab 302
