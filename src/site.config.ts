@@ -22,7 +22,7 @@ export const site = {
   mainStudioUrl: 'https://quotestudio.sa/',
 
   /** "Join us" application form. If it changes, change it in public/_redirects (/join) too. */
-  joinUrl: 'https://forms.gle/1F74FoEpzZkPdya97',
+  joinUrl: 'https://quotestudio.sa/join/?from=lab',
 
   contact: {
     email: 'info@quotestudiolab.com',
