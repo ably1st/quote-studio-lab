@@ -6,6 +6,8 @@
   "name": "quote-studio-lab",
   "compatibility_date": "2026-12-01",
   "workers_dev": true, // free *.workers.dev address, useful for checking the site
+  "preview_urls": true,
+  "previews": {}, // gives every other branch its own preview link; the contact form does not send from previews
   // The domain is registered in the same Cloudflare account, so each deploy attaches it (DNS + HTTPS) automatically.
   "routes": [
     { "pattern": "quotestudiolab.com", "custom_domain": true },
