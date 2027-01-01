@@ -65,8 +65,6 @@ export const ui = {
     openMap: 'فتح الخريطة',
     visitStudio: 'زيارة ستوديو اقتباس للفنون',
     explore: 'تصفّح الموقع',
-    capabilities: 'القدرات',
-    capabilityList: ['التصميم', 'التصنيع', 'أعمال الخشب', 'أعمال المعادن', 'الطباعة ثلاثية الأبعاد', 'التركيب في الموقع'],
     how: 'كيف نعمل',
     steps: [
       ['الفكرة', 'نسمع منك ونزور الموقع ونتفق على المطلوب بوضوح.'],
@@ -87,7 +85,7 @@ export const ui = {
     duration: 'المدة',
     did: 'ما قمنا به',
     workDesc: 'أعمال مختبر ستوديو اقتباس في عنيزة: ديكورات مقاهٍ ونادٍ رياضي، ومجسمات كبيرة، وطباعة ثلاثية الأبعاد.',
-    teamDesc: 'تعرّف على فريق مختبر ستوديو اقتباس في عنيزة: عبدالله الغاشم، فهد الغاشم، مياسم الفهيد، والماس الشويخ.',
+    teamDesc: 'تعرّف على فريق مختبر ستوديو اقتباس في عنيزة: عبدالله الغاشم، فهد الغاشم، أحمد الغاشم، مياسم الفهيد، والماس الشويخ.',
     contactDesc: 'تواصل مع مختبر ستوديو اقتباس في عنيزة عبر واتساب أو البريد أو إنستغرام، أو أرسل لنا رسالة من الموقع.',
     portraitOf: (name: string) => `صورة شخصية: ${name}`,
     form: {
@@ -149,8 +147,6 @@ export const ui = {
     openMap: 'Open map',
     visitStudio: 'Visit Quote Studio for Arts',
     explore: 'Explore the site',
-    capabilities: 'Capabilities',
-    capabilityList: ['Design', 'Fabrication', 'Woodwork', 'Metalwork', '3D printing', 'On-site installation'],
     how: 'How we work',
     steps: [
       ['Idea', 'We listen, visit the space and agree on a clear brief.'],
@@ -171,7 +167,7 @@ export const ui = {
     duration: 'Duration',
     did: 'What we did',
     workDesc: 'Work by Quote Studio Lab in Unaizah: cafe and gym interiors, large sculptures and 3D printing.',
-    teamDesc: 'Meet the Quote Studio Lab team in Unaizah: Abdullah Alghashim, Fahad Alghashim, Mayasem Alfehaid and Almas Al Shuwaikh.',
+    teamDesc: 'Meet the Quote Studio Lab team in Unaizah: Abdullah Alghashim, Fahad Alghashim, Ahmed Alghashim, Mayasem Alfehaid and Almas Al Shuwaikh.',
     contactDesc: 'Contact Quote Studio Lab in Unaizah by WhatsApp, email or Instagram, or send us a message from the site.',
     portraitOf: (name: string) => `Portrait of ${name}`,
     form: {

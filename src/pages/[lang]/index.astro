@@ -1,7 +1,7 @@
 ---
 /**
  * Home = "About the Lab": the logo large in the centre, the studio text under it,
- * then the way on to Work, Team and Contact, what the Lab does, how it works and for whom.
+ * then the way on to Work, Team and Contact, how the Lab works and for whom.
  * No photos here; the words are in src/i18n.ts.
  */
 import { existsSync } from 'node:fs';
@@ -43,11 +43,6 @@ const arrow = lang === 'ar' ? '←' : '→';
   </nav>
 
   <div class="wrap">
-    <section class="block grid12">
-      <h2 class="label meta">{s.capabilities}</h2>
-      <ul class="caps">{s.capabilityList.map((c) => <li>{c}</li>)}</ul>
-    </section>
-
     <section class="block grid12">
       <h2 class="label meta">{s.how}</h2>
       <ol class="steps">
@@ -91,8 +86,6 @@ const arrow = lang === 'ar' ? '←' : '→';
   .block { margin-top: var(--s5); padding-top: var(--s3); border-top: 1px solid var(--line); row-gap: var(--s4); }
   .block > h2 { grid-column: 1 / span 4; }
   .block > :not(h2) { grid-column: 5 / -1; }
-  .caps { columns: 2; column-gap: var(--gap); }
-  .caps li { break-inside: avoid; padding-bottom: 12px; font-size: clamp(18px, 1.6vw, 22px); font-weight: 300; }
   .steps { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4) var(--gap); }
   .steps li { display: grid; grid-template-columns: 1.6em 1fr; align-items: baseline; font-size: clamp(20px, 1.8vw, 26px); font-weight: 300; }
   .steps h3 { font: inherit; }

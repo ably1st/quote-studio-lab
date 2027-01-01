@@ -6,6 +6,6 @@ role_en: "Interior Designer, Visual Design"
 bio_ar: "مصممة إبداعية تجمع بين التصميم الداخلي والتصميم البصري. توظّف الرؤية الفنية والتفكير الإبداعي لتحويل الأفكار إلى واقع بلمسة خاصة."
 bio_en: "A creative designer working across interior and visual design. Combines artistic vision and creative thinking to bring ideas to life with a distinct touch."
 links: []
-order: 4
+order: 5
 draft: false
 ---
